@@ -10,6 +10,7 @@ hreflang alternates, Open Graph tags and JSON-LD.
 """
 import json, os, re, shutil, datetime, hashlib
 from bs4 import BeautifulSoup
+from projects import PROJECTS
 
 SRC   = "src/template.html"
 DIST  = "dist"
@@ -247,7 +248,12 @@ def breadcrumb(key, lang, canon, title=None):
     root = SITE + ("/ar/" if lang == "ar" else "/")
     items = [{"@type": "ListItem", "position": 1,
               "name": "الرئيسية" if lang == "ar" else "Home", "item": root}]
-    if key == "post":
+    if key == "project":
+        items.append({"@type": "ListItem", "position": 2,
+                      "name": "الأعمال" if lang == "ar" else "Selected Work",
+                      "item": root + "work.html"})
+        items.append({"@type": "ListItem", "position": 3, "name": title, "item": canon})
+    elif key == "post":
         items.append({"@type": "ListItem", "position": 2,
                       "name": "مقالات" if lang == "ar" else "Insights",
                       "item": root + "insights.html"})
@@ -580,6 +586,94 @@ def main():
                         canon, alt_abs, alt_local, body, jsonld=ld,
                         og_type="article", page_key="insights"))
             urls.append((canon, "yearly", "0.7"))
+
+    # ------------------------------------------------ project case studies
+    for pr in PROJECTS:
+        for lang in ("en", "ar"):
+            lroot, aroot = "../", ("../" if lang == "en" else "../../")
+            prefix = "" if lang == "en" else "ar/"
+            canon = f"{SITE}/{prefix}work/{pr['slug']}.html"
+            alt_abs = f"{SITE}/{'' if lang == 'ar' else 'ar/'}work/{pr['slug']}.html"
+            alt_local = ("../work/" if lang == "en" else "../../ar/work/")
+            alt_local = (aroot + ("ar/" if lang == "en" else "") + "work/" + pr["slug"] + ".html")
+            L = lambda d: d[lang]
+
+            ld = [{
+                "@context": "https://schema.org", "@type": "CreativeWork",
+                "name": strip_tags(L(pr["title"])), "description": strip_tags(L(pr["lede"])),
+                "inLanguage": lang, "url": canon,
+                "image": f"{SITE}/{pr['img']}",
+                "author": {"@id": SITE + "/#person"},
+                "creator": {"@id": SITE + "/#person"},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+            }, breadcrumb("project", lang, canon, strip_tags(L(pr["title"])))]
+
+            facts = "".join(
+                f'<div class="pf"><dt>{L(k)}</dt><dd>{L(v)}</dd></div>'
+                for k, v in pr["facts"])
+
+            secs = []
+            for sec in pr["sections"]:
+                out = [f'<h2>{L(sec["h"])}</h2>']
+                for para in sec.get("p", {}).get(lang, []):
+                    out.append(f"<p>{para}</p>")
+                if "phases" in sec:
+                    out.append('<ol class="phases">')
+                    for name, dur, desc in sec["phases"]:
+                        out.append(f'<li><div class="ph-top"><b>{L(name)}</b>'
+                                   f'<span>{L(dur)}</span></div><p>{L(desc)}</p></li>')
+                    out.append("</ol>")
+                for para in sec.get("after", {}).get(lang, []):
+                    out.append(f"<p>{para}</p>")
+                if "items" in sec:
+                    out.append('<dl class="specs">')
+                    for name, spec in sec["items"]:
+                        out.append(f"<dt>{L(name)}</dt><dd>{L(spec)}</dd>")
+                    out.append("</dl>")
+                if "quote" in sec:
+                    out.append(f'<blockquote class="pq">{L(sec["quote"])}</blockquote>')
+                if "palette" in sec:
+                    sw = "".join(
+                        f'<div class="sw"><span style="background:{hx}"></span>'
+                        f'<code>{hx}</code></div>' for hx, _ in sec["palette"])
+                    out.append(f'<div class="palette">{sw}</div>')
+                secs.append("\n".join(out))
+
+            gal = "".join(
+                f'<figure class="pg"><img src="{aroot}{src_}" alt="{L(cap)}" loading="lazy" '
+                f'width="{w}" height="{h}"><figcaption><b>{L(cap)}</b> {L(note)}</figcaption></figure>'
+                for src_, w, h, cap, note in pr["gallery"])
+
+            body = f'''
+<div class="art-hero">
+  <div class="narrow">
+    <div class="post-meta"><span>{"مشروع" if lang=="ar" else "Project"}</span>
+      <span class="d">{L(pr["date"])}</span></div>
+    <h1>{L(pr["title"])}</h1>
+    <p class="lede">{L(pr["lede"])}</p>
+  </div>
+</div>
+<div class="article"><div class="narrow art-body">
+  <dl class="pfacts">{facts}</dl>
+  {"".join(secs)}
+  <h2>{"الشغل نفسه" if lang=="ar" else "The work"}</h2>
+  <div class="pgal">{gal}</div>
+  <div class="status pstat"><b>{"الحالة:" if lang=="ar" else "Status:"}</b>
+    <span> {L(pr["status"])}</span></div>
+  <div class="art-foot">
+    <a class="btn btn-outline" href="{lroot}work.html">{"كل الأعمال" if lang=="ar" else "All work"}</a>
+    <a class="btn btn-dark" href="{lroot}contact.html">{"ناقش مشروعك" if lang=="ar" else "Discuss your project"}</a>
+  </div>
+</div></div>'''
+
+            write(os.path.join(DIST, prefix, "work", pr["slug"] + ".html"),
+                  shell(lang, lroot, aroot,
+                        esc(strip_tags(L(pr["title"])) +
+                            (" — شوره جورج" if lang == "ar" else " — Shoura George")),
+                        esc(strip_tags(L(pr["lede"]))),
+                        canon, alt_abs, alt_local, body, jsonld=ld,
+                        og_type="article", page_key="work"))
+            urls.append((canon, "yearly", "0.8"))
 
     # ------------------------------------------------ 404
     # Without this, Pages answers an unknown path with the home page, so a
