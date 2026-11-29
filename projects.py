@@ -12,7 +12,7 @@ inconsistent across those files it was left out rather than guessed at.
 PROJECTS = [
 {
   "slug": "monnalisa-egypt",
-  "img":  "assets/img/work/monnalisa/folder.webp",
+  "img":  "assets/img/work/monnalisa/card.webp",
   "img_w": 1200, "img_h": 900,
   "date": {"en": "2025", "ar": "٢٠٢٥"},
   "role_class": "led",
@@ -166,6 +166,22 @@ PROJECTS = [
   ],
 
   "gallery": [
+    ("assets/img/work/monnalisa/photo-cutting.webp", 1400, 933,
+     {"en": "Photography — the cutting floor", "ar": "التصوير — صالة القص"},
+     {"en": "Four weeks of the schedule went to the shoot. Everything printed afterwards draws on this library.",
+      "ar": "أربع أسابيع من الجدول راحت للتصوير. كل اللي اتطبع بعد كده بيشرب من المكتبة دي."}),
+    ("assets/img/work/monnalisa/photo-floor.webp", 1400, 933,
+     {"en": "Photography — the production hall", "ar": "التصوير — صالة الإنتاج"},
+     {"en": "Shot as it runs rather than staged. A buyer reads capacity from a frame like this faster than from a paragraph.",
+      "ar": "اتصوّرت وهي شغالة مش محضّرة. المشتري بيقرا الطاقة الإنتاجية من كادر زي ده أسرع من أي فقرة مكتوبة."}),
+    ("assets/img/work/monnalisa/photo-pressing.webp", 1400, 933,
+     {"en": "Photography — finishing and pressing", "ar": "التصوير — التشطيب والكي"},
+     {"en": "The end of the line, and where the colour in the identity came from.",
+      "ar": "آخر خط الإنتاج، ومن هنا جت ألوان الهوية."}),
+    ("assets/img/work/monnalisa/photo-iso.webp", 900, 1350,
+     {"en": "ISO 9001:2015 certification", "ar": "شهادة ISO 9001:2015"},
+     {"en": "The credential that most needed to be visible — photographed properly and carried into the profile and the roll-up.",
+      "ar": "الشهادة اللي كانت أكتر حاجة محتاجة تبان — اتصوّرت صح واتحطت في البروفايل والرول-أب."}),
     ("assets/img/work/monnalisa/catalogue.webp", 1200, 849,
      {"en": "Product catalogue — cover", "ar": "كتالوج المنتجات — الغلاف"},
      {"en": "The positioning stated in the first three seconds, over the factory floor itself.",
