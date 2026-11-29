@@ -307,7 +307,12 @@ def main():
     person = {
         "@context": "https://schema.org", "@type": "Person",
         "@id": SITE + "/#person", "name": "Shoura George",
-        "alternateName": "شوره جورج",
+        # Arabic writes this name several ways — the ه / ة / ى / ي ending is
+        # interchangeable in everyday Egyptian spelling, and Google currently
+        # "corrects" شوره to سورة. Listing the real variants tells it these are
+        # one person rather than four strangers.
+        "alternateName": ["شوره جورج", "شورة جورج", "شورى جورج", "شوري جورج",
+                          "Shoura", "شوره"],
         "url": SITE, "email": CONTACT, "telephone": PHONE,
         "image": SITE + "/assets/img/ph-about.jpg",
         "jobTitle": "Business Development & Project Manager",
