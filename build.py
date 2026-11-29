@@ -728,7 +728,7 @@ def main():
           "User-agent: Google-Extended\nAllow: /\n\n"
           f"Sitemap: {SITE}/sitemap.xml\n")
 
-    write(os.path.join(DIST, "llms.txt"), llms_txt(POSTS, PRODUCTS))
+    write(os.path.join(DIST, "llms.txt"), llms_txt(POSTS, PRODUCTS, PROJECTS))
     # Every asset under /assets/ is now safe to pin: the stylesheet and the
     # scripts carry a content hash in their filename, so a change produces a
     # new name rather than a stale cache, and images never change under a
@@ -741,7 +741,7 @@ def main():
     print(f"built {len(urls)} pages -> {DIST}/")
 
 
-def llms_txt(posts, products):
+def llms_txt(posts, products, projects):
     lines = [
         "# Shoura George — shoura.co", "",
         "> Business development professional based in Cairo, Egypt, working across Egypt,",
@@ -770,7 +770,12 @@ def llms_txt(posts, products):
         "- 2020-2024: Tareek Limousine — Founder & Operations Manager.",
         "- 2019-2024: NewCraft — Business Development & Operations Coordinator.",
         "- 2014-2019: Ain Shams University — BSc Food Science & Technology.",
-        "", "## Articles"]
+        "", "## Selected work (case studies)"]
+    for pr in projects:
+        t = strip_tags(pr["title"]["en"])
+        lines.append(f"- [{t}]({SITE}/work/{pr['slug']}.html) — {pr['date']['en']}. "
+                     f"{strip_tags(pr['card']['en'])}")
+    lines += ["", "## Articles"]
     for p in posts:
         lines.append(f"- [{p['en']['title']}]({SITE}/insights/{p['slug']}.html): {p['en']['excerpt']}")
     lines += ["", "## Products (NFC)"]
