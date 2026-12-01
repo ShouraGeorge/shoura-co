@@ -748,7 +748,7 @@ def main():
       <div class="bk-stats">{stats}</div>
       <div class="bk-cta">
         <a class="btn btn-brass" href="{tk_href}">{"التولكيت" if lang=="ar" else "The Toolkit"}</a>
-        <a class="btn btn-outline" href="{lroot}contact.html">{"اعرف أول ما ينزل" if lang=="ar" else "Hear when it is out"}</a>
+        <a class="btn btn-ghost" href="{lroot}contact.html">{"اعرف أول ما ينزل" if lang=="ar" else "Hear when it is out"}</a>
       </div>
     </div>
   </div>
@@ -832,7 +832,7 @@ def main():
                'This link does not exist on the site — it may have moved, '
                'or a character may be missing from the address.</p>'
                '<p><a class="btn btn-brass" href="/index.html">Home</a> '
-               '<a class="btn btn-out" href="/marketplace.html">Marketplace</a></p>'
+               '<a class="btn btn-outline" href="/marketplace.html">Marketplace</a></p>'
                '<hr style="margin:44px auto;max-width:280px;border:0;'
                'border-top:1px solid rgba(0,0,0,.12)">'
                '<div dir="rtl" lang="ar" style="color:var(--muted)">'
