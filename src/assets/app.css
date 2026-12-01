@@ -643,3 +643,31 @@ html[dir="rtl"] .bk-top{grid-template-columns:1fr 300px}
 html[dir="rtl"] .bk-cover{order:2}
 @media(max-width:860px){html[dir="rtl"] .bk-top{grid-template-columns:1fr}
   html[dir="rtl"] .bk-cover{order:0}}
+
+/* ---------- home: the book ---------- */
+.bookband{padding:70px 0;background:var(--ink);color:var(--ivory)}
+.bb-grid{display:grid;grid-template-columns:200px 1fr;gap:46px;align-items:center}
+.bb-cover{display:block}
+.bb-cover img{width:100%;height:auto;display:block;border-radius:3px;
+  box-shadow:0 20px 44px rgba(0,0,0,.45);transition:transform .4s var(--e)}
+.bb-cover:hover img{transform:translateY(-4px)}
+.bb-text .eyebrow{color:var(--brass)}
+.bb-text h2{margin:.1em 0 .2em;font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.bb-text h2 a{color:var(--ivory)}
+.bb-text h2 a:hover{color:var(--brass)}
+.bb-sub{font-family:var(--sans);font-size:.92rem;line-height:1.5;opacity:.78;
+  margin:0 0 14px;max-width:52ch}
+.bb-text p{color:var(--ivory);opacity:.86;max-width:56ch}
+.bb-stats{display:flex;gap:12px 32px;flex-wrap:wrap;margin:20px 0 22px;
+  padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.bb-text .btn-brass{margin-top:2px}
+@media(max-width:760px){
+  .bb-grid{grid-template-columns:120px 1fr;gap:22px;align-items:start}
+  .bookband{padding:48px 0}
+  .bb-sub,.bb-text p{max-width:none}
+}
+html[dir="rtl"] .bb-grid{grid-template-columns:1fr 200px}
+html[dir="rtl"] .bb-cover{order:2}
+@media(max-width:760px){
+  html[dir="rtl"] .bb-grid{grid-template-columns:1fr 120px}
+}

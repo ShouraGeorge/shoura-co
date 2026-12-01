@@ -119,6 +119,7 @@ NAV = [
     ("nfc",      "nfc-solutions.html",  "NFC Solutions", "حلول NFC"),
     ("work",     "work.html",           "Selected Work", "الأعمال"),
     ("insights", "insights.html",       "Insights",      "مقالات"),
+    ("book",     "win-engine/",         "The Book",      "الكتاب"),
     ("shop",     "marketplace.html",    "Marketplace",   "المتجر"),
     ("contact",  "contact.html",        "Contact",       "تواصل"),
 ]
@@ -731,8 +732,18 @@ def main():
                     out.append("</ol>")
                 secs.append("\n".join(out))
 
-            tk_href = f"{lroot if lang == 'en' else ''}{'' if lang == 'en' else ''}toolkit.html"
-            tk_href = "toolkit.html"
+            # Retailer buttons once the listings exist; until then the page asks
+            # to be told rather than offering a button that goes nowhere.
+            if bk.get("retailers"):
+                buy = "".join(
+                    f'<a class="btn btn-brass" href="{u}" target="_blank" rel="noopener">'
+                    f'{("اشترِ من " if lang == "ar" else "Buy on ") + n}</a>'
+                    for n, u in bk["retailers"])
+                buy += (f'<a class="btn btn-ghost" href="{lroot}contact.html">'
+                        f'{"تواصل مع المؤلف" if lang == "ar" else "Contact the author"}</a>')
+            else:
+                buy = (f'<a class="btn btn-brass" href="{lroot}contact.html">'
+                       f'{"أبلِغني عند صدوره" if lang == "ar" else "Tell me when it is out"}</a>')
 
             body = f'''
 <div class="art-hero bk-hero">
@@ -746,27 +757,25 @@ def main():
       <p class="bk-sub">{sub}</p>
       <p class="lede">{L(bk["lede"])}</p>
       <div class="bk-stats">{stats}</div>
-      <div class="bk-cta">
-        <a class="btn btn-brass" href="{tk_href}">{"التولكيت" if lang=="ar" else "The Toolkit"}</a>
-        <a class="btn btn-ghost" href="{lroot}contact.html">{"اعرف أول ما ينزل" if lang=="ar" else "Hear when it is out"}</a>
-      </div>
+      <div class="bk-cta">{buy}</div>
     </div>
   </div>
 </div>
 <div class="article"><div class="narrow art-body">
   {"".join(secs)}
-  <h2>{"التولكيت" if lang=="ar" else "The Toolkit"}</h2>
-  <p>{"كل قالب وبرومبت وورقة عمل في الكتاب، فاضية وجاهزة للاستخدام — مجانًا مع الكتاب."
+  <h2>{"حقيبة الأدوات" if lang=="ar" else "The Toolkit"}</h2>
+  <p>{"يأتي مع الكتاب كل نموذج وأمرٍ نصّي وورقة عمل وردت فيه، فارغةً وجاهزةً للاستخدام. "
+      "يجد قارئ الكتاب رابطها بداخله."
       if lang=="ar" else
-      "Every template, prompt and worksheet in the book, blank and ready to use — free with the book."}</p>
-  <p><a class="btn btn-dark" href="{tk_href}">{"افتح التولكيت" if lang=="ar" else "Open the Toolkit"}</a></p>
+      "Every template, prompt and worksheet in the book comes with it, blank and ready to "
+      "use. Readers find the link inside."}</p>
 </div></div>'''
 
             write(os.path.join(DIST, prefix, bk["slug"], "index.html"),
                   shell(lang, lroot, aroot,
                         esc(f"{title} — {'شوره جورج' if lang=='ar' else 'Shoura George'}"),
                         esc(sub), canon, alt_abs, alt_local, body,
-                        jsonld=ld, og_type="book", page_key="home"))
+                        jsonld=ld, og_type="book", page_key="book"))
             urls.append((canon, "monthly", "0.9"))
 
             # ---------- the toolkit page ----------
@@ -802,7 +811,7 @@ def main():
                             "and ready to use, free with the book."),
                         tcanon, talt, talt_local, tbody,
                         jsonld=[breadcrumb("book", lang, tcanon, "The Win Engine Toolkit")],
-                        page_key="home"))
+                        page_key="book"))
             urls.append((tcanon, "monthly", "0.9"))
 
     # ------------------------------------------------ _redirects
