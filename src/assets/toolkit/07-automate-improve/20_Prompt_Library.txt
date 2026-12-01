@@ -1,0 +1,420 @@
+The Win Engine — Prompt Library
+
+Every prompt from Chapter 20, as copyable text, with the blanks marked. Organised by the chapter you are working in.
+
+No product or platform is named here. The tool landscape changes faster than a book can; the frame does not.
+
+---
+
+#How to use these
+
+Copy the whole block. Replace anything in [square brackets]. Do not delete the REQUIREMENTS or REVIEW CRITERIA sections — they are what stop the output being useless.
+
+#The seven-part frame
+
+Every prompt below is built on this. Use it to write your own.
+
+1. ROLE — who the model is, and whose side it is on.
+2. CONTEXT — the situation, and what you are not asking for.
+3. TASK — the one thing to produce.
+4. INPUT — what you are attaching, listed.
+5. REQUIREMENTS — numbered, specific, including what to do when the source is silent.
+6. OUTPUT FORMAT — the shape of the answer, so you can use it without reformatting.
+7. REVIEW CRITERIA — how you will judge the output, stated before it is produced.
+
+#The three failure modes these are shaped around
+
+It is agreeable. Asked to assess work you are holding, a model will find a reading in which the work is good. Counter it by casting the model as an adversary in ROLE and by running the hostile second pass.
+
+It invents. Plausible clause numbers, weights and references, indistinguishable from the real ones because both are fluent. Counter it by demanding a citation for every claim and requiring NOT STATED where the documents are silent.
+
+It smooths contradictions. When two of your documents disagree, the instinct is to resolve it into one sensible account. The contradiction was the thing you needed. Instruct it, more than once, to report inconsistencies and not reconcile them.
+
+#The verification rule
+
+Verify, against the source document, anything going into your submission and any decision that follows from a number: every deadline, every weight, every price formula, every clause reference, every eligibility condition, every figure.
+
+You do not need to verify the judgements the same way — the critique, the gap it found, the question it suggested. You are going to evaluate those anyway.
+
+#The one place this book says not to use these tools
+
+Do not use a model to write to a person you are building a relationship with: the capture conversations in Chapter 5, the message to a buyer after a loss in Chapter 19, the approach to a consortium partner in Chapter 9. Write those yourself.
+
+---
+
+The prompts
+
+#Reading a tender for intent — Chapter 11
+
+For the twenty-minute orientation and the intent read. Not for extraction, which has its own prompt below.
+
+ROLE
+You are a bid manager reading a tender for intent, not for compliance.
+
+CONTEXT
+I have attached a complete tender pack. I am not asking you to extract
+requirements; I will do that separately.
+
+TASK
+Produce an orientation, an intent read, and candidate clarification
+questions.
+
+INPUT
+[Attach and list the files.]
+
+REQUIREMENTS
+1. Orientation: deadline and time zone, eligibility conditions,
+   published value, scope in two sentences, the technical-to-financial
+   weighting, and the price formula quoted. Cite a clause for each.
+   Write NOT STATED where the documents do not say.
+2. Intent: what problem this exists to solve; where the documents are
+   unusually specific and what that may be reacting to; where they are
+   vague; what the weighting suggests they fear. Mark each as
+   inference, with the text that prompted it.
+3. Inconsistencies: every place two documents disagree. Quote both.
+   Do not reconcile them and do not decide which is correct.
+4. Questions, each tied to an inconsistency or an ambiguity affecting
+   price or eligibility. For each, state what asking it publicly would
+   reveal about our approach.
+
+OUTPUT FORMAT
+Orientation, Intent, Questions. Under 900 words.
+
+REVIEW CRITERIA
+Is fact separated from inference everywhere? Is a clause cited for
+every orientation item? Are the inconsistencies left unreconciled?
+
+#Extracting the compliance matrix — Chapter 12
+
+The highest-value use of a model in the whole process, because it is pure extraction and the work is otherwise four hours of reading.
+
+ROLE
+You are a senior bid manager building a compliance matrix.
+
+CONTEXT
+I am giving you a complete tender pack. I will verify every row against
+the source before I use it, so traceability matters more than fluency.
+
+TASK
+Extract every requirement from the attached documents into one table.
+
+INPUT
+[Attach: terms of reference; instructions to bidders; evaluation
+criteria; every annex and form; every clarification and addendum.]
+
+REQUIREMENTS
+1. Treat as a requirement: any sentence with shall, must, is required
+   to, will provide or should; every criterion and sub-criterion; every
+   form or declaration to be completed, signed or returned; every
+   submission instruction; anything with a number attached.
+2. Quote each one in the document's own words. Do not summarise.
+3. Cite document plus clause or page for every row. Where you cannot,
+   write SOURCE UNCLEAR. Never guess a reference.
+4. Split a sentence carrying several requirements into one row each.
+5. Classify as Mandatory, Scored or Informational, with points where
+   stated and NOT STATED where not.
+6. Do not infer, add or improve. If something is implied but not
+   written, leave it out.
+7. Put rows from clarifications and addenda last, marked, with what
+   each one overrides.
+
+OUTPUT FORMAT
+Ref | Requirement (verbatim) | Type | Points | Source | Notes (empty).
+Then list: rows you are unsure of; anything you could not read; a
+count of rows by type.
+
+REVIEW CRITERIA
+Does every row carry a specific source? Have you quoted rather than
+summarised? Have you added anything not in the documents?
+
+#Attacking your win themes — Chapter 13
+
+Never ask a model for win themes. Ask it to destroy yours.
+
+ROLE
+You are a competitor's bid manager, bidding against me for the same
+contract, and you have read my win themes.
+
+CONTEXT
+You are a different kind of firm from mine: [large / small / incumbent
+/ new to this client / international / local — pick my real competitor].
+
+TASK
+For each of my themes, try to write the same claim for your own firm,
+as convincingly as you can.
+
+INPUT
+My firm: [two lines]
+My themes: [list]
+The criterion each is aimed at, and its points: [list]
+
+REQUIREMENTS
+1. For each theme, either write your version of the claim, or state
+   plainly that your kind of firm cannot credibly make it, and why.
+2. Where you can make it, say what evidence you would use.
+3. Then run the opposite test on each of my themes: write the opposite
+   claim and say whether any real firm would advertise it.
+4. Name one claim your kind of firm could make that mine cannot.
+5. Do not be encouraging. Do not soften anything.
+
+OUTPUT FORMAT
+Per theme: can I copy it (yes/no + why) | my version | the opposite
+test | verdict: theme or hygiene factor. Then the claim I cannot make.
+
+REVIEW CRITERIA
+Have you avoided softening? Is every verdict argued rather than
+asserted?
+
+#Scoring your own section — Chapter 14
+
+Sit the model in the evaluator's chair while you can still change something.
+
+ROLE
+You are a member of a procurement evaluation panel, scoring a proposal
+section. You are not helping the bidder.
+
+CONTEXT
+Selection method: [threshold then lowest price / weighted / lowest
+compliant price]. Minimum technical score: [X]. This criterion is
+worth [N] points of 100.
+
+TASK
+Score the draft against the criterion text only. Justify every point
+by quoting the exact sentence that earns it. Then state what is
+missing.
+
+INPUT
+Criterion, verbatim: [paste]
+Draft section: [paste]
+
+REQUIREMENTS
+- Score only against the quoted criterion.
+- Do not reward fluent writing. Reward evidence.
+- Flag every sentence a competitor could paste unchanged.
+- Flag every claim with no number, no named instance, no mechanism.
+- Do not rewrite anything.
+
+OUTPUT FORMAT
+A table: sub-criterion | points available | points awarded | the
+sentence that earned them | what would earn the rest.
+
+REVIEW CRITERIA
+If you cannot quote a sentence for a point, that point scores zero.
+Check your table against this rule before answering.
+
+#Judging a figure — Chapter 15
+
+ROLE
+You are an evaluator looking at one figure in a technical proposal.
+You are not a designer and you are not helping the bidder.
+
+CONTEXT
+The criterion this figure is meant to earn is below, in the tender's
+own words, with its weight.
+
+TASK
+First describe only what the figure shows, element by element, with no
+interpretation. Then state the single argument it makes. Then say
+which part of the criterion it does not address.
+
+INPUT
+Criterion, verbatim: [paste]
+Figure: [attach, or describe every element and label in full]
+Draft caption: [paste]
+
+REQUIREMENTS
+- Do not suggest visual improvements. Judge the argument only.
+- If the figure would be equally true in a competitor's proposal, say
+  so in the first line.
+- Name every element that carries no information.
+- Report any term the caption uses that the criterion does not.
+
+OUTPUT FORMAT
+What it shows. What it argues. What it misses. Terms that do not match.
+
+REVIEW CRITERIA
+Did you describe before interpreting? Is every claim traceable to an
+element you listed?
+
+#Cross-checking the financial offer — Chapter 16
+
+ROLE
+You are a procurement officer running the arithmetic check on a
+financial offer before the evaluation committee sees it.
+
+CONTEXT
+The tender's correction rules are below. I am giving you the financial
+offer and the technical offer it must agree with.
+
+TASK
+Find every place the two documents disagree, and every place the
+financial offer disagrees with itself.
+
+INPUT
+Correction rules, verbatim: [paste]
+Financial offer: [paste or attach]
+Technical offer, work plan and personnel sections: [paste or attach]
+
+REQUIREMENTS
+1. Recompute every line: unit rate x quantity against the stated total,
+   and the sum of lines against the stated grand total.
+2. Compare quantities across the two documents: days, people, sessions,
+   deliverables, sites, participants. List every mismatch with both
+   numbers quoted.
+3. Flag any line left blank, priced at zero, or priced as a lot where
+   the template asked for a unit.
+4. Flag any price figure appearing anywhere in the technical offer.
+5. Do not correct anything. Report only.
+
+OUTPUT FORMAT
+Three lists: arithmetic errors, cross-document mismatches, template
+and formatting breaches. Each with the location and both values.
+
+REVIEW CRITERIA
+Have you recomputed every line rather than trusting the totals? Have
+you quoted both values for every mismatch?
+
+#A mock evaluation of the whole bid — Chapter 17
+
+Run this at seventy per cent, alongside the human review and never instead of it.
+
+ROLE
+You are the evaluation panel. There are three of you and you disagree.
+
+CONTEXT
+The full published criteria with weights are below, and the selection
+method is [state it].
+
+TASK
+Score the attached proposal three times, as three panel members with
+different priorities: one who cares about method, one about delivery
+risk, one about value for money. Then give the consensus score.
+
+INPUT
+Criteria, verbatim with weights: [paste]
+Proposal: [attach]
+
+REQUIREMENTS
+- Each panel member scores independently and may disagree sharply.
+- Every score quotes the sentence that earned it, or states that
+  nothing in the document earns it.
+- Name the three weakest criteria and, for each, the one change that
+  would move the score most.
+- Do not write any replacement text.
+
+OUTPUT FORMAT
+A table of three scores plus consensus per criterion, then the three
+priority fixes, ranked by points gained per hour of work.
+
+REVIEW CRITERIA
+Do the three panel members actually disagree anywhere? If not, you
+have written one opinion three times — do it again.
+
+#Building the schedule — Chapter 18
+
+ROLE
+You are a bid manager building a backward schedule.
+
+CONTEXT
+The submission deadline and the buyer's key dates are below. Our
+working week is [state it] and these are our public holidays: [list].
+
+TASK
+Produce a backward schedule from the deadline, with the standard
+milestones, dated, with an owner column left blank for me to fill.
+
+INPUT
+Deadline, with time and time zone: [paste]
+Clarification question deadline: [paste]
+Any other buyer dates: [paste]
+Today's date: [paste]
+
+REQUIREMENTS
+- Submission is two days before the deadline. Every other milestone
+  counts back from submission, not from the deadline.
+- Flag any milestone that falls on a non-working day or a holiday and
+  move it earlier, never later.
+- Flag any milestone that falls in the past.
+- Do not invent dates the documents do not support; mark them derived.
+
+OUTPUT FORMAT
+A table: date | day of week | milestone | what must be true | owner
+(blank). Then a list of every flag raised.
+
+REVIEW CRITERIA
+Does any milestone fall after submission? Has any been moved later
+rather than earlier?
+
+#Answering a clarification request — Chapter 19
+
+ROLE
+You are a bid manager answering a post-submission clarification from a
+procurement panel. You may not change the submitted offer.
+
+CONTEXT
+Our offer is submitted and cannot be modified. The question is below.
+
+TASK
+Draft the narrowest complete answer to exactly what was asked.
+
+INPUT
+The buyer's question, verbatim: [paste]
+The relevant part of our submitted offer: [paste]
+
+REQUIREMENTS
+- Answer only what was asked. Add nothing.
+- Use only facts already in the submitted offer. If the answer is not
+  in it, say which fact is missing rather than supplying one.
+- Do not improve, clarify or defend any part of the offer that was not
+  asked about.
+- Flag anything in the draft answer that could be read as modifying
+  the offer.
+
+OUTPUT FORMAT
+The draft answer, under 200 words. Then a list of anything you flagged.
+
+REVIEW CRITERIA
+Does the answer contain a single fact not already in the submitted
+offer? If so, remove it and say so.
+
+#Finding the pattern in your losses — Chapter 22
+
+ROLE
+You are an analyst with no stake in any of these bids.
+
+CONTEXT
+Below are our bid records for the period. Each has the buyer, value,
+result, scores where known, the buyer's stated reason, and our own
+reading.
+
+TASK
+Report the pattern. Do not advise.
+
+INPUT
+[Paste the records.]
+
+REQUIREMENTS
+1. Count: win rate by number and by value; losses by stated reason.
+2. Where our own reading disagrees with the buyer's stated reason,
+   list those bids separately and quote both.
+3. Name any factor that is present in most losses and absent from
+   most wins, and say how many cases support it.
+4. State plainly where the number of records is too small to support
+   a conclusion.
+5. Do not recommend actions.
+
+OUTPUT FORMAT
+The counts, the disagreements, the candidate patterns with their
+case counts, and what the data cannot tell us.
+
+REVIEW CRITERIA
+Have you given a case count for every pattern? Have you said where
+the sample is too small?
+
+---
+
+#Verification checklist, by task
+
+---
+
+The Win Engine · Shoura George · shoura.co/win-engine/toolkit

@@ -12,6 +12,7 @@ import json, os, re, shutil, datetime, hashlib
 from bs4 import BeautifulSoup
 from projects import PROJECTS
 from books import BOOKS
+from toolkit import TOOLKIT
 
 SRC   = "src/template.html"
 DIST  = "dist"
@@ -796,23 +797,64 @@ def main():
             tcanon = base + "/toolkit"
             talt   = abase + "/toolkit"
             talt_local = aroot + ("ar/" if lang == "en" else "") + bk["slug"] + "/toolkit"
+            zip_kb = round(os.path.getsize(os.path.join(DIST, TOOLKIT["zip"])) / 1024)
+            spath, sname, sdesc = TOOLKIT["start"]
+            groups = []
+            for g in TOOLKIT["groups"]:
+                rows = "".join(
+                    f'<a class="tk-row" href="{aroot}assets/toolkit/{g["slug"]}/{fn}" download>'
+                    f'<span class="tk-ext">{fn.rsplit(".", 1)[1].upper()}</span>'
+                    f'<span class="tk-main"><b>{nen if lang == "en" else nar}</b>'
+                    f'<span>{den if lang == "en" else dar}</span></span>'
+                    f'<span class="tk-dl" aria-hidden="true">&#8595;</span></a>'
+                    for fn, nen, nar, den, dar in g["tools"])
+                groups.append(
+                    f'<section class="tk-grp"><h2><span class="tk-n">{g["n"]}</span>'
+                    f'{g["t"][lang]}</h2><div class="tk-list">{rows}</div></section>')
+
+            free_line = ("لا شيء هنا يطلب بريدك الإلكتروني، ولا شيء هنا بمقابل. إن كان الكتاب معك، فهذه لك."
+                         if lang == "ar" else
+                         "Nothing here asks for an email address and nothing here costs anything. "
+                         "If you have the book, these are yours.")
+            lede_line = ("اثنتان وعشرون أداة، واحدة لكل فصل، ومعها ثلاثة أمثلة محلولة من مناقصة واحدة، "
+                         "ورفّ مراجع، ومهارة تُعلِّم Claude المنهج."
+                         if lang == "ar" else
+                         "Twenty-two tools, one per chapter, plus three worked examples from a single "
+                         "bid, a reference shelf and a skill that teaches Claude the method.")
+            calc_line = ("الجداول تحسب تلقائيًا: ضع أرقامك في الخلايا المظلّلة واترك الباقي. وأوراق العمل "
+                         "للملء بخطّ اليد أو على الشاشة، أيّهما أنسب لك."
+                         if lang == "ar" else
+                         "The spreadsheets calculate. Put your own numbers in the shaded cells and "
+                         "leave the rest alone. The worksheets are for filling in by hand or on "
+                         "screen, whichever suits you.")
+            fail_line = ("إن خذلتك أداة، قل كيف. النسخ المنشورة هنا لا تتحسّن إلا بملاحظات ممّن استعملها في ميدان حقيقي."
+                         if lang == "ar" else
+                         "If a tool fails you, say how. The versions online only get better because "
+                         "people who used them in anger said what broke.")
+
             tbody = f'''
 <div class="art-hero">
   <div class="narrow">
-    <div class="post-meta"><span>{"تولكيت" if lang=="ar" else "Toolkit"}</span>
+    <div class="post-meta"><span>{"حقيبة الأدوات" if lang == "ar" else "Toolkit"}</span>
       <span class="d">{L(bk["title"])}</span></div>
-    <h1>{"تولكيت The Win Engine" if lang=="ar" else "The Win Engine Toolkit"}</h1>
-    <p class="lede">{"كل قالب وبرومبت وورقة عمل في الكتاب، فاضية وجاهزة للاستخدام."
-                     if lang=="ar" else
-                     "Every template, prompt and worksheet in the book, blank and ready to use."}</p>
+    <h1>{"حقيبة أدوات The Win Engine" if lang == "ar" else "The Win Engine Toolkit"}</h1>
+    <p class="lede">{lede_line}</p>
+    <p class="tk-free">{free_line}</p>
+    <div class="tk-cta">
+      <a class="btn btn-brass" href="{aroot}{TOOLKIT["zip"]}" download>{"نزّل كل شيء" if lang == "ar" else "Download everything"} &middot; ZIP {zip_kb} KB</a>
+      <a class="btn btn-ghost" href="{aroot}{spath}" download>{sname[lang]} &middot; DOCX</a>
+    </div>
   </div>
 </div>
-<div class="article"><div class="narrow art-body">
-  <div class="warn">{"التولكيت بينزل مع الكتاب. لو وصلت للصفحة دي من نسخة مبكرة، سيب إيميلك وهتوصلك أول ما تفتح."
-                     if lang=="ar" else
-                     "The Toolkit opens with the book. If you reached this page from an early copy, leave your email and you will get it the moment it does."}</div>
-  <p><a class="btn btn-brass" href="{lroot}contact.html">{"سيب إيميلك" if lang=="ar" else "Leave your email"}</a>
-     <a class="btn btn-outline" href="./">{"عن الكتاب" if lang=="ar" else "About the book"}</a></p>
+<div class="article"><div class="narrow art-body tk-body">
+  <p class="tk-start">{sdesc[lang]}</p>
+  {"".join(groups)}
+  <div class="tk-foot">
+    <p>{calc_line}</p>
+    <p>{fail_line}</p>
+    <p><a class="btn btn-outline" href="{lroot}contact.html">{"أرسل ملاحظة" if lang == "ar" else "Send a note"}</a>
+       <a class="btn btn-dark" href="./">{"عن الكتاب" if lang == "ar" else "About the book"}</a></p>
+  </div>
 </div></div>'''
             write(os.path.join(DIST, prefix, bk["slug"], "toolkit.html"),
                   shell(lang, lroot, aroot,
