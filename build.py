@@ -348,9 +348,23 @@ def main():
                           "NFC Solutions"]]},
     }
 
+    def tidy(u):
+        """The served URL, not the file name.
+
+        Pages answers /about.html with a redirect to /about, so a canonical of
+        /about.html points at a URL that redirects — the page nominates an
+        address it does not sit at. Canonical, hreflang, og:url and the sitemap
+        all name the address the visitor actually lands on."""
+        if u.endswith("/index.html"):
+            return u[: -len("index.html")]
+        if u.endswith(".html") and not u.endswith("/404.html"):
+            return u[: -len(".html")]
+        return u
+
     def shell(lang, lroot, aroot, title, desc, canon, alt_abs, alt_local, body,
               jsonld=None, og_type="website", page_key=""):
         rtl = lang == "ar"
+        canon, alt_abs = tidy(canon), tidy(alt_abs)
         CSS_FILE, APP_FILE, CONTENT_FILE = (
             ASSETS["app.css"], ASSETS["app.js"], ASSETS["content.js"])
         nav = "".join(
@@ -541,7 +555,7 @@ def main():
             write(os.path.join(DIST, prefix, out),
                   shell(lang, lroot, aroot, esc(strip_tags(title)), esc(strip_tags(desc)),
                         canon, alt_abs, alt_local, body, jsonld=ld, page_key=key))
-            urls.append((canon, "weekly" if key in ("home", "insights", "shop") else "monthly",
+            urls.append((tidy(canon), "weekly" if key in ("home", "insights", "shop") else "monthly",
                          "1.0" if key == "home" else "0.8"))
 
     # ------------------------------------------------ article pages
@@ -594,7 +608,7 @@ def main():
                         esc(t["excerpt"]),
                         canon, alt_abs, alt_local, body, jsonld=ld,
                         og_type="article", page_key="insights"))
-            urls.append((canon, "yearly", "0.7"))
+            urls.append((tidy(canon), "yearly", "0.7"))
 
     # ------------------------------------------------ project case studies
     for pr in PROJECTS:
@@ -682,7 +696,7 @@ def main():
                         esc(strip_tags(L(pr["lede"]))),
                         canon, alt_abs, alt_local, body, jsonld=ld,
                         og_type="article", page_key="work"))
-            urls.append((canon, "yearly", "0.8"))
+            urls.append((tidy(canon), "yearly", "0.8"))
 
     # ------------------------------------------------ books and their toolkits
     for bk in BOOKS:
@@ -776,7 +790,7 @@ def main():
                         esc(f"{title} — {'شوره جورج' if lang=='ar' else 'Shoura George'}"),
                         esc(sub), canon, alt_abs, alt_local, body,
                         jsonld=ld, og_type="book", page_key="book"))
-            urls.append((canon, "monthly", "0.9"))
+            urls.append((tidy(canon), "monthly", "0.9"))
 
             # ---------- the toolkit page ----------
             tcanon = base + "/toolkit"
@@ -812,7 +826,7 @@ def main():
                         tcanon, talt, talt_local, tbody,
                         jsonld=[breadcrumb("book", lang, tcanon, "The Win Engine Toolkit")],
                         page_key="book"))
-            urls.append((tcanon, "monthly", "0.9"))
+            urls.append((tidy(tcanon), "monthly", "0.9"))
 
     # ------------------------------------------------ _redirects
     # The toolkit URL is printed inside the book beside a QR code. Once an
