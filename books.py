@@ -13,7 +13,7 @@ BOOKS = [
 {
   "slug": "win-engine",
   "cover": "assets/img/book/win-engine-cover.webp",
-  "cover_w": 820, "cover_h": 1171,
+  "cover_w": 820, "cover_h": 1172,
 
   "title":    {"en": "The Win Engine", "ar": "The Win Engine"},
   "subtitle": {"en": "How to Find, Evaluate and Win Business Opportunities — Tenders, RFPs, "
@@ -31,8 +31,9 @@ BOOKS = [
           "والوكالات التي تريد أن تستبدل بالتخمين نظامًا."},
 
   "stats": [
+    ({"en": "pages",    "ar": "صفحة"}, "368"),
     ({"en": "chapters", "ar": "فصلًا"}, "22"),
-    ({"en": "parts",    "ar": "أجزاء"}, "8"),
+    ({"en": "parts",    "ar": "أجزاء"}, "7"),
     ({"en": "tools",    "ar": "أداة"}, "22"),
     ({"en": "figures &amp; tables", "ar": "شكلًا وجدولًا"}, "38"),
   ],
@@ -77,7 +78,7 @@ BOOKS = [
          "ar": "الذي يُحسن الكتابة بالفعل، ويريد النظام المحيط بها: كيف تُقرأ المناقصة، وما الذي يُقيَّم فعلًا، ولماذا يخسر مستندٌ جيّدٌ أحيانًا."}),
      ]},
 
-    {"h": {"en": "The eight parts", "ar": "الأجزاء الثمانية"},
+    {"h": {"en": "The seven parts", "ar": "الأجزاء السبعة"},
      "journey": [
        ({"en": "Discover",  "ar": "الاكتشاف"},
         {"en": "The opportunity mindset — why business development is not sales, and how to build a radar.",
@@ -97,31 +98,11 @@ BOOKS = [
        ({"en": "Win",       "ar": "الفوز"},
         {"en": "Run the proposal like a project, then from submission to award.",
          "ar": "أدِر إعداد العرض بوصفه مشروعًا، ثم من التسليم إلى الترسية."}),
-       ({"en": "Automate",  "ar": "الأتمتة"},
-        {"en": "The AI toolkit, the prompt framework, and the jobs worth automating properly.",
-         "ar": "أدوات الذكاء الاصطناعي، وإطار كتابة الأوامر، والمهام التي يستحقّ أتمتتها."}),
-       ({"en": "Improve",   "ar": "التحسين"},
-        {"en": "The pipeline and the learning loop — four numbers, counted the same way every quarter.",
-         "ar": "خطّ الفرص وحلقة التعلّم — أربعة أرقام تُحسَب بالطريقة نفسها كل ربع سنة."}),
-     ]},
-
-    {"h": {"en": "Five things repeat in every chapter", "ar": "خمسة عناصر تتكرّر في كل فصل"},
-     "items": [
-       ({"en": "DEW Consulting", "ar": "DEW Consulting"},
-        {"en": "One invented firm carries the whole book. Everything about them is fictional; the mechanics around them are not.",
-         "ar": "شركةٌ متخيَّلة واحدة تحمل الكتاب كلّه. كل ما يتعلّق بها خيال، والآليات من حولها ليست كذلك."}),
-       ({"en": "The Action Plan", "ar": "خطة العمل"},
-        {"en": "Three to seven things to do this week.",
-         "ar": "من ثلاثة إلى سبعة إجراءات تُنفَّذ هذا الأسبوع."}),
-       ({"en": "The Tool", "ar": "الأداة"},
-        {"en": "Most chapters end with one template, matrix or worksheet. The book shows it filled in; the Toolkit has it blank.",
-         "ar": "ينتهي أغلب الفصول بنموذج أو مصفوفة أو ورقة عمل. يعرضها الكتاب ممتلئة، وتأتي في حقيبة الأدوات فارغة."}),
-       ({"en": "Local variation", "ar": "الاختلاف المحلي"},
-        {"en": "A boxed warning wherever a number or a formality differs by country or buyer type, with where to look yours up.",
-         "ar": "تنبيهٌ مؤطَّر عند كل رقم أو إجراء يختلف باختلاف البلد أو نوع الجهة المشترية، ومعه أين تجد ما يخصّك."}),
-       ({"en": "What it cost me", "ar": "ما كلّفني"},
-        {"en": "Rare, and always the author's own — six or seven in the whole book, each a real failure told plainly.",
-         "ar": "نادرة، ومن تجربة المؤلف وحده — ستّ أو سبع مرات في الكتاب كلّه، كلٌّ منها إخفاقٌ حقيقي يُروى بصراحة."}),
+       ({"en": "Automate &amp; Improve", "ar": "الأتمتة والتحسين"},
+        {"en": "The AI toolkit and the prompt framework, then the pipeline and the learning "
+               "loop — four numbers, counted the same way every quarter.",
+         "ar": "أدوات الذكاء الاصطناعي وإطار كتابة الأوامر، ثم خطّ الفرص وحلقة التعلّم — "
+               "أربعة أرقام تُحسَب بالطريقة نفسها كل ربع سنة."}),
      ]},
 
     {"h": {"en": "One note on where you are", "ar": "ملاحظة عن موقعك"},
