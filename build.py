@@ -11,6 +11,7 @@ hreflang alternates, Open Graph tags and JSON-LD.
 import json, os, re, shutil, datetime, hashlib
 from bs4 import BeautifulSoup
 from projects import PROJECTS
+from books import BOOKS
 
 SRC   = "src/template.html"
 DIST  = "dist"
@@ -248,7 +249,9 @@ def breadcrumb(key, lang, canon, title=None):
     root = SITE + ("/ar/" if lang == "ar" else "/")
     items = [{"@type": "ListItem", "position": 1,
               "name": "الرئيسية" if lang == "ar" else "Home", "item": root}]
-    if key == "project":
+    if key == "book":
+        items.append({"@type": "ListItem", "position": 2, "name": title, "item": canon})
+    elif key == "project":
         items.append({"@type": "ListItem", "position": 2,
                       "name": "الأعمال" if lang == "ar" else "Selected Work",
                       "item": root + "work.html"})
@@ -680,6 +683,145 @@ def main():
                         og_type="article", page_key="work"))
             urls.append((canon, "yearly", "0.8"))
 
+    # ------------------------------------------------ books and their toolkits
+    for bk in BOOKS:
+        for lang in ("en", "ar"):
+            lroot, aroot = "../", ("../" if lang == "en" else "../../")
+            prefix = "" if lang == "en" else "ar/"
+            L = lambda d: d[lang]
+            base  = f"{SITE}/{prefix}{bk['slug']}"
+            abase = f"{SITE}/{'' if lang == 'ar' else 'ar/'}{bk['slug']}"
+
+            title = strip_tags(L(bk["title"]))
+            sub   = strip_tags(L(bk["subtitle"]))
+
+            # ---------- the book page ----------
+            canon, alt_abs = base + "/", abase + "/"
+            alt_local = aroot + ("ar/" if lang == "en" else "") + bk["slug"] + "/"
+            ld = [{
+                "@context": "https://schema.org", "@type": "Book",
+                "name": title, "alternativeHeadline": sub,
+                "author": {"@id": SITE + "/#person"},
+                "inLanguage": "en", "bookEdition": "First edition",
+                "datePublished": "2026", "url": canon,
+                "image": f"{SITE}/{bk['cover']}",
+                "numberOfPages": 368,
+                "about": ["Tenders", "Requests for Proposal", "Business Development",
+                          "Proposal Writing", "Public Procurement", "Bid Management"],
+                "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+            }, breadcrumb("book", lang, canon, title)]
+
+            stats = "".join(f'<div class="bk-st"><b>{n}</b><span>{L(lab)}</span></div>'
+                            for lab, n in bk["stats"])
+
+            secs = []
+            for sec in bk["sections"]:
+                out = [f'<h2>{L(sec["h"])}</h2>']
+                for para in sec.get("p", {}).get(lang, []):
+                    out.append(f"<p>{para}</p>")
+                if "items" in sec:
+                    out.append('<dl class="specs">')
+                    for n, d in sec["items"]:
+                        out.append(f"<dt>{L(n)}</dt><dd>{L(d)}</dd>")
+                    out.append("</dl>")
+                if "journey" in sec:
+                    out.append('<ol class="phases">')
+                    for n, d in sec["journey"]:
+                        out.append(f'<li><div class="ph-top"><b>{L(n)}</b></div><p>{L(d)}</p></li>')
+                    out.append("</ol>")
+                secs.append("\n".join(out))
+
+            tk_href = f"{lroot if lang == 'en' else ''}{'' if lang == 'en' else ''}toolkit.html"
+            tk_href = "toolkit.html"
+
+            body = f'''
+<div class="art-hero bk-hero">
+  <div class="wrap bk-top">
+    <div class="bk-cover"><img src="{aroot}{bk['cover']}" alt="{title} — cover"
+      width="{bk['cover_w']}" height="{bk['cover_h']}"></div>
+    <div class="bk-intro">
+      <div class="post-meta"><span>{"كتاب" if lang=="ar" else "Book"}</span>
+        <span class="d">{L(bk["edition"])}</span></div>
+      <h1>{L(bk["title"])}</h1>
+      <p class="bk-sub">{sub}</p>
+      <p class="lede">{L(bk["lede"])}</p>
+      <div class="bk-stats">{stats}</div>
+      <div class="bk-cta">
+        <a class="btn btn-brass" href="{tk_href}">{"التولكيت" if lang=="ar" else "The Toolkit"}</a>
+        <a class="btn btn-outline" href="{lroot}contact.html">{"اعرف أول ما ينزل" if lang=="ar" else "Hear when it is out"}</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="article"><div class="narrow art-body">
+  {"".join(secs)}
+  <h2>{"التولكيت" if lang=="ar" else "The Toolkit"}</h2>
+  <p>{"كل قالب وبرومبت وورقة عمل في الكتاب، فاضية وجاهزة للاستخدام — مجانًا مع الكتاب."
+      if lang=="ar" else
+      "Every template, prompt and worksheet in the book, blank and ready to use — free with the book."}</p>
+  <p><a class="btn btn-dark" href="{tk_href}">{"افتح التولكيت" if lang=="ar" else "Open the Toolkit"}</a></p>
+</div></div>'''
+
+            write(os.path.join(DIST, prefix, bk["slug"], "index.html"),
+                  shell(lang, lroot, aroot,
+                        esc(f"{title} — {'شوره جورج' if lang=='ar' else 'Shoura George'}"),
+                        esc(sub), canon, alt_abs, alt_local, body,
+                        jsonld=ld, og_type="book", page_key="home"))
+            urls.append((canon, "monthly", "0.9"))
+
+            # ---------- the toolkit page ----------
+            tcanon = base + "/toolkit"
+            talt   = abase + "/toolkit"
+            talt_local = aroot + ("ar/" if lang == "en" else "") + bk["slug"] + "/toolkit"
+            tbody = f'''
+<div class="art-hero">
+  <div class="narrow">
+    <div class="post-meta"><span>{"تولكيت" if lang=="ar" else "Toolkit"}</span>
+      <span class="d">{L(bk["title"])}</span></div>
+    <h1>{"تولكيت The Win Engine" if lang=="ar" else "The Win Engine Toolkit"}</h1>
+    <p class="lede">{"كل قالب وبرومبت وورقة عمل في الكتاب، فاضية وجاهزة للاستخدام."
+                     if lang=="ar" else
+                     "Every template, prompt and worksheet in the book, blank and ready to use."}</p>
+  </div>
+</div>
+<div class="article"><div class="narrow art-body">
+  <div class="warn">{"التولكيت بينزل مع الكتاب. لو وصلت للصفحة دي من نسخة مبكرة، سيب إيميلك وهتوصلك أول ما تفتح."
+                     if lang=="ar" else
+                     "The Toolkit opens with the book. If you reached this page from an early copy, leave your email and you will get it the moment it does."}</div>
+  <p><a class="btn btn-brass" href="{lroot}contact.html">{"سيب إيميلك" if lang=="ar" else "Leave your email"}</a>
+     <a class="btn btn-outline" href="./">{"عن الكتاب" if lang=="ar" else "About the book"}</a></p>
+</div></div>'''
+            write(os.path.join(DIST, prefix, bk["slug"], "toolkit.html"),
+                  shell(lang, lroot, aroot,
+                        esc(("تولكيت The Win Engine — شوره جورج") if lang=="ar"
+                            else "The Win Engine Toolkit — Shoura George"),
+                        esc("كل قالب وبرومبت وورقة عمل في كتاب The Win Engine — فاضية "
+                            "وجاهزة للاستخدام، مجانًا مع الكتاب."
+                            if lang == "ar" else
+                            "Every template, prompt and worksheet from The Win Engine — blank "
+                            "and ready to use, free with the book."),
+                        tcanon, talt, talt_local, tbody,
+                        jsonld=[breadcrumb("book", lang, tcanon, "The Win Engine Toolkit")],
+                        page_key="home"))
+            urls.append((tcanon, "monthly", "0.9"))
+
+    # ------------------------------------------------ _redirects
+    # The toolkit URL is printed inside the book beside a QR code. Once an
+    # edition ships, every spelling a reader might type has to land somewhere
+    # real — including the one the About the Author page got wrong.
+    write(os.path.join(DIST, "_redirects"), "\n".join([
+        "/winengine/toolkit   /win-engine/toolkit   301",
+        "/winengine           /win-engine/          301",
+        "/win/toolkit         /win-engine/toolkit   301",
+        "/win                 /win-engine/          301",
+        "/toolkit             /win-engine/toolkit   301",
+        "/the-win-engine      /win-engine/          301",
+        "/book                /win-engine/          301",
+        "/ar/winengine/toolkit /ar/win-engine/toolkit 301",
+        "/ar/toolkit          /ar/win-engine/toolkit 301",
+        "",
+    ]))
+
     # ------------------------------------------------ 404
     # Without this, Pages answers an unknown path with the home page, so a
     # mistyped link looks like the site and Google records a soft 404.
@@ -770,7 +912,13 @@ def llms_txt(posts, products, projects):
         "- 2020-2024: Tareek Limousine — Founder & Operations Manager.",
         "- 2019-2024: NewCraft — Business Development & Operations Coordinator.",
         "- 2014-2019: Ain Shams University — BSc Food Science & Technology.",
-        "", "## Selected work (case studies)"]
+        "", "## Book"]
+    for bk in BOOKS:
+        lines.append(f"- [{strip_tags(bk['title']['en'])}]({SITE}/{bk['slug']}/) — "
+                     f"{strip_tags(bk['subtitle']['en'])}. {strip_tags(bk['lede']['en'])} "
+                     f"22 chapters, 8 parts, 22 tools. First edition 2026. "
+                     f"Toolkit: {SITE}/{bk['slug']}/toolkit")
+    lines += ["", "## Selected work (case studies)"]
     for pr in projects:
         t = strip_tags(pr["title"]["en"])
         lines.append(f"- [{t}]({SITE}/work/{pr['slug']}.html) — {pr['date']['en']}. "

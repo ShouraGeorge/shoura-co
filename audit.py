@@ -27,6 +27,29 @@ for dp, _, fs in os.walk(DIST):
     for f in fs:
         all_files.add(os.path.relpath(os.path.join(dp, f), DIST).replace(os.sep, "/"))
 
+def canon_path(t):
+    """The on-disk file a site path means, so /a/b, /a/b.html and /a/b/ compare equal."""
+    t = t.strip()
+    if t.endswith("/"):
+        t += "index.html"
+    if t in all_files:
+        return t
+    for cand in (t + ".html", t + "/index.html"):
+        if cand in all_files:
+            return cand
+    return t
+
+def exists(target):
+    """Cloudflare Pages serves /a/b from a/b.html and /a/ from a/index.html, so a
+    link without an extension is not a broken link. The book prints an
+    extensionless URL, which makes this the canonical shape for those pages."""
+    target = target.rstrip("/") or "index"
+    for cand in (target, target + ".html", target + "/index.html"):
+        if cand in all_files:
+            return True
+    return False
+
+
 canon_map, alt_map, titles, descs = {}, {}, {}, {}
 
 for p in pages:
@@ -110,7 +133,7 @@ for p in pages:
             target = os.path.normpath(src.lstrip("/")).replace(os.sep, "/")
         else:
             target = os.path.normpath(os.path.join(base_dir, src)).replace(os.sep, "/")
-        if target not in all_files:
+        if not exists(target):
             add("ERR", p, f"missing image: {src} -> {target}")
         if img.get("alt") is None:
             add("ERR", p, f"img without alt: {src}")
@@ -133,7 +156,7 @@ for p in pages:
             target = os.path.normpath(href.lstrip("/")).replace(os.sep, "/")
         else:
             target = os.path.normpath(os.path.join(base_dir, href)).replace(os.sep, "/")
-        if target not in all_files:
+        if not exists(target):
             add("ERR", p, f"broken link: {href} -> {target}")
         if not a.get_text(strip=True) and not a.find("img") and not a.find("svg"):
             add("ERR", p, f"empty link text: {href}")
@@ -171,17 +194,14 @@ for p, hl in alt_map.items():
     other = hl.get("ar" if not p.startswith("ar/") else "en")
     if not other:
         continue
-    op = url_to_path(other)
-    if op.endswith("/"):
-        op += "index.html"
+    op = canon_path(url_to_path(other))
     if op not in alt_map:
         add("ERR", p, f"hreflang points to non-existent page: {other} -> {op}")
     else:
         back = alt_map[op].get("en" if op.startswith("ar/") else "ar")
-        if back and url_to_path(back) not in (p, p.replace("index.html", "")):
-            bp = url_to_path(back)
-            if bp.endswith("/"): bp += "index.html"
-            if bp != p:
+        if back:
+            bp = canon_path(url_to_path(back))
+            if bp != canon_path(p):
                 add("ERR", p, f"hreflang not reciprocal: {p} -> {op} -> {bp}")
 
 # ---- canonical uniqueness
@@ -206,14 +226,14 @@ locs = re.findall(r"<loc>(.*?)</loc>", sm)
 for loc in locs:
     pth = url_to_path(loc)
     if pth.endswith("/"): pth += "index.html"
-    if pth not in all_files:
+    if not exists(pth):
         add("ERR", "sitemap.xml", f"lists non-existent page: {loc}")
-sm_set = {url_to_path(l) if not url_to_path(l).endswith("/") else url_to_path(l)+"index.html" for l in locs}
+sm_set = {canon_path(url_to_path(l)) for l in locs}
 NOT_IN_SITEMAP = {"404.html"}   # noindex by design
 for p in pages:
     if p in NOT_IN_SITEMAP:
         continue
-    if p not in sm_set:
+    if canon_path(p) not in sm_set:
         add("ERR", "sitemap.xml", f"page missing from sitemap: {p}")
 
 # ---- page weight
