@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from projects import PROJECTS
 from books import BOOKS
 from toolkit import TOOLKIT
+from reference import GLOSSARY, SOURCES, SKILL_PAGE
 
 SRC   = "src/template.html"
 DIST  = "dist"
@@ -869,6 +870,125 @@ def main():
                         jsonld=[breadcrumb("book", lang, tcanon, "The Win Engine Toolkit")],
                         page_key="book"))
             urls.append((tidy(tcanon), "monthly", "0.9"))
+
+    # ------------------------------------------------ reference pages
+    # Each of these can be the first page of the site somebody ever sees, arriving
+    # on a search for one term. Every one of them ends by pointing at the book.
+    for ref, kind in ((GLOSSARY, "glossary"), (SOURCES, "sources"), (SKILL_PAGE, "skill")):
+        for lang in ("en", "ar"):
+            lroot, aroot = "../", ("../" if lang == "en" else "../../")
+            prefix = "" if lang == "en" else "ar/"
+            L = lambda d: d[lang]
+            canon = f"{SITE}/{prefix}win-engine/{ref['slug']}"
+            alt_abs = f"{SITE}/{'' if lang == 'ar' else 'ar/'}win-engine/{ref['slug']}"
+            alt_local = aroot + ("ar/" if lang == "en" else "") + "win-engine/" + ref["slug"]
+            title = strip_tags(L(ref["title"]))
+
+            back = (
+                f'<div class="ref-book">'
+                f'<img src="{aroot}assets/img/book/win-engine-cover-sm.webp" alt="The Win Engine" '
+                f'loading="lazy" width="440" height="629">'
+                f'<div><span class="eyebrow">{"من الكتاب" if lang == "ar" else "From the book"}</span>'
+                f'<h2>The Win Engine</h2>'
+                f'<p>{"هذه الصفحة جزء من حقيبة أدوات الكتاب. والكتاب نفسه هو المنهج الذي تأتي منه — "
+                      "من أول فرصة تصادفها إلى خطاب الترسية."
+                      if lang == "ar" else
+                      "This page is part of the book's toolkit. The book is the method it comes "
+                      "from — from the first opportunity you hear about to the award letter."}</p>'
+                f'<p><a class="btn btn-brass" href="{lroot}win-engine/">'
+                f'{"عن الكتاب" if lang == "ar" else "About the book"}</a> '
+                f'<a class="btn btn-ghost" href="{lroot}win-engine/toolkit">'
+                f'{"كل الأدوات" if lang == "ar" else "The whole toolkit"}</a></p></div></div>')
+
+            if kind == "glossary":
+                blocks, terms_ld = [], []
+                for g in ref["groups"]:
+                    rows = ""
+                    for en_t, ar_t, en_d, ar_d in g["terms"]:
+                        tid = re.sub(r"[^a-z0-9]+", "-", en_t.lower()).strip("-")
+                        term = en_t if lang == "en" else ar_t
+                        sub = (f'<span class="gl-alt">{ar_t}</span>' if lang == "en"
+                               else f'<span class="gl-alt" dir="ltr">{en_t}</span>')
+                        rows += (f'<div class="gl-row" id="{tid}">'
+                                 f'<dt><a href="#{tid}">{term}</a>{sub}</dt>'
+                                 f'<dd>{en_d if lang == "en" else ar_d}</dd></div>')
+                        terms_ld.append({"@type": "DefinedTerm", "name": en_t,
+                                         "alternateName": ar_t,
+                                         "description": en_d, "url": canon + "#" + tid})
+                    blocks.append(f'<section class="gl-grp"><h2>{L(g["t"])}</h2>'
+                                  f'<dl class="gl-list">{rows}</dl></section>')
+                inner = "".join(blocks)
+                ld = [{"@context": "https://schema.org", "@type": "DefinedTermSet",
+                       "name": title, "description": strip_tags(L(ref["lede"])),
+                       "inLanguage": lang, "url": canon,
+                       "author": {"@id": SITE + "/#person"},
+                       "hasDefinedTerm": terms_ld},
+                      breadcrumb("book", lang, canon, title)]
+                head_extra = f'<p class="ref-note">{L(ref["note"])}</p>'
+
+            elif kind == "sources":
+                blocks = []
+                for g in ref["groups"]:
+                    rows = ""
+                    for name, url, en_d, ar_d, cad in g["rows"]:
+                        nm = (f'<a href="{url}" target="_blank" rel="noopener">{name}</a>'
+                              if url else name)
+                        rows += (f'<div class="src-row"><div class="src-n">{nm}</div>'
+                                 f'<div class="src-d">{en_d if lang == "en" else ar_d}</div>'
+                                 f'<div class="src-c">{L(cad)}</div></div>')
+                    warn = (f'<div class="warn">{L(g["warn"])}</div>' if g.get("warn") else "")
+                    blocks.append(f'<section class="src-grp"><h2>{L(g["t"])}</h2>{warn}'
+                                  f'<div class="src-list"><div class="src-row src-head">'
+                                  f'<div>{"المصدر" if lang == "ar" else "Source"}</div>'
+                                  f'<div>{"ماذا يُنشر فيه" if lang == "ar" else "What is published there"}</div>'
+                                  f'<div>{"كل كم" if lang == "ar" else "Check"}</div></div>'
+                                  f'{rows}</div></section>')
+                inner = "".join(blocks)
+                ld = [breadcrumb("book", lang, canon, title)]
+                head_extra = "".join(f"<p>{x}</p>" for x in ref["intro"][lang])
+
+            else:  # the Claude skill
+                steps = "".join(
+                    f'<div class="ph-top"><b>{L(n)}</b></div><p>{L(d)}</p>'
+                    for n, d in ref["install"])
+                inner = (
+                    "".join(f"<p>{x}</p>" for x in ref["body"][lang])
+                    + f'<h2>{"طريقة التثبيت" if lang == "ar" else "How to install it"}</h2>'
+                    + f'<div class="skill-steps">{steps}</div>'
+                    + f'<div class="warn">{L(ref["format_note"])}</div>'
+                    + f'<h2>{"ما لا تفعله" if lang == "ar" else "What it does not do"}</h2>'
+                    + f'<p>{L(ref["limits"])}</p>'
+                    + f'<p><a class="btn btn-brass" href="{aroot}{ref["doc"]}" download>SKILL.md</a> '
+                      f'<a class="btn btn-outline" href="{aroot}{ref["doc2"]}" download>README.txt</a></p>')
+                ld = [breadcrumb("book", lang, canon, title)]
+                head_extra = ""
+
+            dl = (f'<p class="ref-dl"><a href="{aroot}{ref["doc"]}" download>'
+                  f'{"نزّل هذه الصفحة كملف Word" if lang == "ar" else "Download this as a Word file"}</a></p>'
+                  if kind != "skill" else "")
+
+            rbody = f'''
+<div class="art-hero">
+  <div class="narrow">
+    <div class="post-meta"><span>{"مرجع" if lang == "ar" else "Reference"}</span>
+      <span class="d">The Win Engine</span></div>
+    <h1>{L(ref["title"])}</h1>
+    <p class="lede">{L(ref["lede"])}</p>
+  </div>
+</div>
+<div class="article"><div class="narrow art-body ref-body">
+  {head_extra}{dl}
+  {inner}
+  {back}
+</div></div>'''
+
+            write(os.path.join(DIST, prefix, "win-engine", ref["slug"] + ".html"),
+                  shell(lang, lroot, aroot,
+                        esc(f"{title} — {'شوره جورج' if lang == 'ar' else 'Shoura George'}"),
+                        esc(strip_tags(L(ref["lede"]))),
+                        canon, alt_abs, alt_local, rbody,
+                        jsonld=ld, og_type="article", page_key="book"))
+            urls.append((canon, "yearly", "0.8"))
 
     # ------------------------------------------------ _redirects
     # The toolkit URL is printed inside the book beside a QR code. Once an
