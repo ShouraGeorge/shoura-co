@@ -886,7 +886,14 @@ def main():
     # given name. Pages themselves are not pinned — they must pick up the new
     # asset names on the next visit.
     write(os.path.join(DIST, "_headers"),
-          "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+          # css/js carry a content hash in the filename, so a change is a new URL
+          # and they can be cached forever. Images keep their names when the
+          # artwork is replaced, so marking them immutable would leave the old
+          # picture on screen for everyone who had already loaded it.
+          "/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n"
+          "/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+          "/assets/img/*\n  Cache-Control: public, max-age=3600\n"
+          "/assets/*\n  Cache-Control: public, max-age=86400\n"
           "/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
           "  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
     print(f"built {len(urls)} pages -> {DIST}/")
