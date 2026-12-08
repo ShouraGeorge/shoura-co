@@ -79,24 +79,32 @@ header{position:fixed;top:0;inset-inline-start:0;width:100%;z-index:120;
   border-bottom:1px solid transparent;transition:background .35s var(--e),border-color .35s}
 header.solid{background:rgba(14,42,41,.97);border-bottom-color:var(--line-d)}
 .nav{display:flex;align-items:center;height:var(--nav-h);gap:26px}
-/* SHOURA wordmark — set as live text in Montserrat, the brand guide's face,
-   so it stays sharp at any size and takes the site's own colours. The gold
-   rule of the guide reads as the site's brass here. */
-.brand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:11px 0}
-.wm{font-family:'Montserrat',var(--sans);font-weight:300;font-size:1.06rem;
-  letter-spacing:.34em;text-indent:.34em;line-height:1;color:var(--ivory);
-  white-space:nowrap;transition:color .25s}
+/* SHOURA wordmark — the real letterforms, traced from the original mark to
+   vector and used here as a mask, so the letters stay exactly as drawn while
+   still taking the site's own colour and the brass of the rule. Masking rather
+   than an <img> keeps the hover colour change and costs one cached file.
+   Box ratio 7.5591 is the traced letters' own: width / 7.5591 = height. */
+.brand{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 0}
+.wm{display:block;width:172px;height:22.75px;
+  -webkit-mask:url(img/wordmark-letters.svg) no-repeat center/contain;
+          mask:url(img/wordmark-letters.svg) no-repeat center/contain;
+  transition:background-color .25s}
+/* The colour is applied only where the mask is understood. A browser that
+   ignores the mask would otherwise paint the whole box as a solid ivory
+   block; with this it simply paints nothing, and the link keeps its
+   aria-label. Masks are supported everywhere current, so this is insurance. */
+@supports ((mask-image:url(#m)) or (-webkit-mask-image:url(#m))){
+  .wm{background-color:var(--ivory)}
+}
 /* The rule is a short centred dash, not an underline: measured off the
    original mark it runs 24% of the wordmark's width, centred on it, with a
    generous gap above. A full-width rule would also read as the nav's own
    active-page underline, which is the same brass. */
 .wm-rule{display:block;height:2px;width:24%;background:var(--brass);border-radius:2px;
   transition:background .25s,opacity .25s}
-.brand:hover .wm{color:#fff}
+.brand:hover .wm{background-color:#fff}
 .brand:hover .wm-rule{opacity:.75}
-.wm-card{display:block;font-size:.92rem;color:var(--ivory)}
-html[dir="rtl"] .wm,html[dir="rtl"] .wm-card{direction:ltr;unicode-bidi:isolate}
-@media(max-width:560px){.wm{font-size:.92rem;letter-spacing:.28em;text-indent:.28em}}
+@media(max-width:560px){.wm{width:140px;height:18.52px}.brand{gap:6px}}
 .nav-links{display:flex;gap:26px;margin-inline-start:auto;align-items:center}
 .nav-links a{font-size:.82rem;letter-spacing:.035em;color:rgba(244,241,233,.7);
   position:relative;padding:6px 0;transition:color .22s;white-space:nowrap}

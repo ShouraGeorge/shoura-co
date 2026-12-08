@@ -408,7 +408,7 @@ def main():
 <link rel="apple-touch-icon" href="{aroot}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Montserrat:wght@200;300;400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{aroot}assets/{CSS_FILE}">
 {ld}
 </head>
@@ -416,7 +416,7 @@ def main():
 <div id="progress"></div>
 <header>
 <div class="wrap nav">
-  <a class="brand" href="{lroot}index.html" aria-label="SHOURA"><span class="wm">SHOURA</span><span class="wm-rule" aria-hidden="true"></span></a>
+  <a class="brand" href="{lroot}index.html" aria-label="SHOURA"><span class="wm" aria-hidden="true"></span><span class="wm-rule" aria-hidden="true"></span></a>
   <nav class="nav-links" id="navLinks">{nav}</nav>
   <div class="nav-tools">
     <a class="lang" href="{alt_local}" hreflang="{'en' if rtl else 'ar'}">{'EN' if rtl else 'عربي'}</a>
@@ -448,7 +448,7 @@ def main():
 <div class="wrap">
   <div class="foot-grid">
     <div>
-      <img src="{aroot}assets/img/wordmark.png" alt="Shoura George" width="140" height="26">
+      <img src="{aroot}assets/img/wordmark-white.svg" alt="Shoura George" width="249" height="46">
       <p style="color:rgba(244,241,233,.6);font-size:.88rem;max-width:34ch">{'تطوير أعمال واستراتيجية وتنفيذ — بشبكة متخصصين خلف العمل.' if rtl else 'Business development, strategy and execution — with a specialist network behind the work.'}</p>
     </div>
     <div><p class="foot-h">{'تصفح' if rtl else 'Navigate'}</p><ul>{links}</ul></div>

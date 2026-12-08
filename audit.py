@@ -158,8 +158,18 @@ for p in pages:
             target = os.path.normpath(os.path.join(base_dir, href)).replace(os.sep, "/")
         if not exists(target):
             add("ERR", p, f"broken link: {href} -> {target}")
-        if not a.get_text(strip=True) and not a.find("img") and not a.find("svg"):
-            add("ERR", p, f"empty link text: {href}")
+        # A link needs an accessible name. Visible text is one way; an aria-label
+        # or aria-labelledby on the anchor is another, and is what the brand mark
+        # uses now that its letters are a CSS mask rather than live text. An <img>
+        # only names the link when its alt is non-empty.
+        named = bool(a.get_text(strip=True)) \
+            or bool(a.get("aria-label", "").strip()) \
+            or bool(a.get("aria-labelledby", "").strip()) \
+            or bool(a.get("title", "").strip()) \
+            or any(i.get("alt", "").strip() for i in a.find_all("img")) \
+            or bool(a.find("svg") and a.find("svg").find("title"))
+        if not named:
+            add("ERR", p, f"link has no accessible name: {href}")
 
     # ---- a11y: form labels, buttons
     for inp in soup.find_all(["input", "select", "textarea"]):
