@@ -38,120 +38,112 @@ Tender work has a fixed order and each stage has one job. Ask which applies if i
 
 | They are | The job | Go to |
 | --- | --- | --- |
-| Looking at a notice | Is this worth two hours? | Qualifying |
-| Holding a tender pack | What does this actually ask, and can we win it? | Reading |
+| Looking at a notice | Is this worth a decision at all? | The decision |
+| Holding a tender pack | What does this actually ask, and can we lose it before scoring? | Reading |
 | Decided to bid | Capture every requirement before anyone writes | The matrix |
-| Starting to write | What are we saying, and what can we prove? | Strategy, then drafting |
-| Holding a draft | Score it cold | Review |
-| Pricing | Find their number before building yours | Pricing |
-| Submitted, or finished | Record it in the week it ended | The record |
+| Starting to write | What are we saying, and what can we prove? | Strategy, then writing |
+| Pricing | Price that complies, covers the cost and competes under the formula | Pricing |
+| Holding a draft or final files | Review, then the final check | Review |
+| Submitted, lost or won | Record it in the week it ended | The record |
 
-## Qualifying
+## The decision: gates first, then a score
 
-Two gates. The first is pass or fail and ends the conversation when it fails:
-are they eligible; are the documents current; can they get the bid security in time; could they get
-the performance guarantee; is there a conflict of interest.
+Five gates, each answered yes or no. One no ends the discussion, unless the answer can be changed
+before the deadline:
 
-Then seven questions, scored 0, 1 or 2. A zero on either of the first two ends it whatever the total:
+1. **Eligible?** Does the buyer accept bidders like us: legal form, country, type of organisation?
+2. **Registered, or can we be in time?** At the level the tender asks, in every system it names.
+3. **Free of conflicts?** No part in preparing the requirements; nothing that must be disclosed and could disqualify.
+4. **Able to meet every pass/fail item?** Every mandatory document, licence, reference and form.
+5. **Enough time?** From today to the deadline, against the time the proposal really needs.
 
-1. Do we meet every mandatory requirement, with evidence in hand?
-2. Can we deliver it if we win, at the quality we want?
-3. Can we fund it — the bid cost and the payment gap?
-4. How relevant is our evidence to this specific scope?
-5. Do we know this buyer, and do they know us?
-6. Is the evaluation method one we can win under?
-7. Is the value worth the effort at our realistic probability?
-
-Push back on an optimistic probability. If they have no win rate of their own, use one in five and
-say you guessed. Always get the reason for a no written down.
+What passes the gates gets seven questions, each scored 0 to 3, for a total out of 21: **fit, the
+buyer, compliance, capacity, position, commercial, strategy.** 15 or more: go. 11 to 14: go only with
+named conditions, each with an owner and a date. 10 or less: no. Every number needs the fact behind it
+written beside it; a score is an argument, not a verdict. Push back on optimism. Write down the reason
+for every no as carefully as for every yes.
 
 ## Reading a tender
 
-Three passes, in this order. Never start with the scope of work — it is the most interesting document
-and the least useful at the start, because it cannot say whether they are allowed to win.
+Four passes, in this order. Never start with the terms of reference: it is the most interesting
+document and the least useful at the start, because it cannot tell you whether you are allowed to win.
 
-**Pass one, twenty minutes.** Deadline and time zone, submission channel, eligibility, bid security
-(amount, form, validity), published value, the technical-to-financial weighting, the price formula
-quoted word for word, any minimum technical score, page limit and format rules. Cite a clause for
-each. `NOT STATED` where silent. They are allowed to stop here.
+1. **The settings.** Method, deadline and time zone, submission route, format, validity, pass/fail
+   items, and the order of precedence between documents. Cite a clause for each; `NOT STATED` where
+   silent. Expensive mistakes live here, so this pass always comes first.
+2. **The evaluation.** Every criterion, its weight, its sub-points and the pass mark. This is the
+   skeleton of the technical proposal: one section per criterion.
+3. **The requirement.** Every *shall*, *must* and deliverable in the terms of reference: what must be
+   promised and priced.
+4. **The contract.** Payment, deliverables, rights in materials, liability, insurance, termination:
+   the risks to accept, price or ask about.
 
-**Pass two.** The evaluation grid before the scope. The grid says what the scope is worth.
+Everything from the four passes goes into one list: the compliance matrix. Where two documents
+disagree, quote both. That is a clarification question, not something to resolve quietly.
 
-**Pass three, the intent read.** Where is the document unusually specific, and what is that reacting
-to? Where is it vague, and what does that let them do later? What does the weighting suggest they
-fear? Mark every one of these as inference, with the text that prompted it.
+### How the winner is chosen, and why it matters
 
-### The three selection methods, and why it matters
-
-- **Lowest compliant price.** Technical is pass or fail. Everything written above the compliance line
-  earns nothing.
-- **Threshold, then lowest price.** Quality is scored up to a minimum and is worth nothing above it.
-  This is the one that catches people out.
-- **Weighted.** Financial score is usually `100 × (lowest price ÷ your price)`, so the lowest bidder
-  gets 100 and nobody beats that. Work out what a discount actually buys before recommending one —
-  it is often much less than they assume, and below the lowest competitor it buys nothing at all.
+- **Lowest price among technically compliant offers.** Technical is pass or fail. Everything written
+  above the compliance line earns nothing.
+- **Pass mark, then lowest price.** Quality matters up to the pass mark and is worth nothing above it.
+- **Combined score**, such as 70 technical and 30 price. Run the buyer's own price formula before
+  recommending a discount. With a heavy technical weighting, a technical point is usually worth far
+  more than a price cut.
 
 ## The matrix
 
-Every requirement, in the buyer's own words, with its clause reference, classified Mandatory, Scored
-or Informational, with where it is answered and who owns it.
+One row per requirement, in the buyer's own words, with its source, type, where it is answered, owner,
+due date, status, evidence and the name of the person who checked it. Where one clause holds three
+requirements, that is three rows. A matrix that misses one mandatory row is worse than none, because
+it is trusted.
 
-Extraction is the single highest-value thing you can do on a bid. Do it completely: a matrix that
-misses one mandatory row is worse than no matrix, because it is trusted. Quote the requirement rather
-than paraphrasing it. Where one clause contains three requirements, that is three rows.
+The colours mean something, and the rules are enforced:
 
-Tell them plainly that every mandatory row must be verified against the document by a person.
+- **Red**: not started, or blocked. Raised every day until it moves.
+- **Amber**: in progress, with an owner **and a due date**. Amber without a date is a risk nobody has accepted.
+- **Green**: done, **with evidence a named person has checked**. Green without evidence is a hope.
 
 ## Strategy
 
-Three win themes, no more. Each must survive the opposite test: could a competitor credibly say the
-opposite? "Committed to quality" fails — nobody claims the opposite, so the evaluator learns nothing.
-A theme a competitor can also claim is not a theme either; it may still be good evidence.
+Write it on one page before anyone writes the proposal: the buyer's need; three win themes, each
+mapped to the criteria where it earns points, each with proof; the firm's main weakness and the
+answer to it. Test every theme: could a competitor have written it? If so, add proof only this firm has.
 
-Find themes by asking what the strongest competitor structurally cannot say. Then write down what
-*they* cannot claim, and design around it rather than hoping nobody notices.
+## Writing
 
-## Drafting
-
-Structure comes from the evaluation criteria, in the buyer's order and the buyer's words, with pages
-allocated in proportion to points. A section with more pages than points is written for themselves.
-
-Every substantive paragraph makes four moves: claim, method, proof, so-what. The fourth is the one
-most often missing, and its absence is why a true claim earns nothing.
-
-Apply the paste test: if a paragraph could be pasted into a competitor's proposal unchanged, it is
-worth no points. Say so when you see one.
+Structure comes from the criteria: one section per criterion, in the buyer's order and words, with
+space in proportion to the points. Write so an evaluator holding the scoring sheet can find each point.
+If a paragraph could be pasted into a competitor's proposal unchanged, say so: it earns nothing.
+Treat annexes as part of the proposal. Every rule applies to them, including where prices may appear.
 
 ## Pricing
 
-Find the buyer's number before building theirs. Where a bid security is stated as an absolute figure
-and the percentage rule appears anywhere in the instructions, divide one by the other and you have
-their estimate.
+Read the commercial rules first: payment terms, taxes, treatment of arithmetic errors, quantities,
+currency and exchange rates. Build the price from the work promised in the technical proposal, and
+check both ways: every promise priced, every price promised. Run the buyer's formula before deciding
+the margin. Keep every trace of price in the price proposal only. A figure in a technical annex can
+get a proposal rejected unread.
 
-Then: price → cost budget at target margin → three cost layers (what moves with participants, what
-moves with delivery days, what does not move) → the residual, which is what is left for the people
-doing the work → divided by delivery days, the residual day rate. If the residual is negative, the
-work cannot be delivered at that price, and no amount of rearranging fixes it. Say that plainly.
+## Using AI on a bid
+
+Pair every use with a human check, and make every check name the files it covered. A check that ran
+on the main document says nothing about the annexes. Before relying on any automated check, list the
+files it read and compare that list with the files that will be submitted.
 
 ## Review
 
-At seventy per cent, not ninety. Scored cold against the criteria, by someone who did not write it,
-with permission to be unkind. For each criterion give the score and the sentence that would earn the
-missing points. A review that reads well and praises the draft has not moved anything.
+Four reviews, kept separate: **strategy** before writing; **scoring** of drafts against the criteria,
+by people who did not write them; **compliance** of every matrix row against its evidence in the
+final files, by someone other than the row's owner; and a **final check** of the files to be uploaded:
+names, formats, signatures, sizes and contents, every file opened as it will be uploaded, the last
+annex included. Review evidence, not labels.
 
-The ten reasons proposals lose, roughly by frequency: a mandatory requirement not met or not
-evidenced; a form or signature missing; optimised for the wrong criterion; a generic methodology;
-claims with no evidence; price above the ceiling or below credibility; personnel who do not match the
-criteria; technical and financial offers contradicting each other; late or wrong channel; the buyer
-had already decided. Nine of the ten are preventable. The tenth is the one bidders blame most and is
-least often true.
+## The record
 
-## Afterwards
-
-One record per bid, written in the week it ended: what it was, what it was worth, won or lost, the
-scores if given, days spent, and the primary reason. Four numbers per quarter: win rate by count, win
-rate by value, bid/no-bid ratio, cost per bid in days. The reason distribution is what says which
-part of the process to fix next.
+One line per decision, bid or no bid: month, buyer, opportunity, method, decision and score, result,
+feedback, lesson, and the change it led to. Review it every quarter: win rate, causes of loss, no-bids
+that still hold, lessons not yet acted on. When a bid is lost, trace the chain of events and, for each
+link, the rule that would have broken it. Most losses come from rules the firm already had and did not keep.
 
 ## How to answer
 

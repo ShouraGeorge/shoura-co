@@ -7,12 +7,13 @@ A skill file that teaches Claude the method in the book, so it applies it to you
 actual tender instead of giving generic proposal advice.
 
 With it installed, you can say "I've got a tender pack, where do I start" and Claude
-will run the three passes in the right order, quote clauses instead of inventing them,
+will run the four passes in the right order, quote clauses instead of inventing them,
 mark what it could not find as NOT STATED, and tell you which parts you still have to
 verify yourself.
 
 It also refuses one thing on purpose: it will not draft a message to a person you are
-building a relationship with. That is the one place the book says not to use these tools.
+building a relationship with. Those messages are read closely by one person, and generic
+wording does the most damage there.
 
 
 How to install it

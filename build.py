@@ -843,6 +843,7 @@ def main():
     <h1>{"حقيبة أدوات The Win Engine" if lang == "ar" else "The Win Engine Toolkit"}</h1>
     <p class="lede">{lede_line}</p>
     <p class="tk-free">{free_line}</p>
+    <p class="tk-free">{"الإصدار 2027 · آخر مراجعة: ديسمبر 2026" if lang == "ar" else "2027 edition · last checked December 2026"}</p>
     <div class="tk-cta">
       <a class="btn btn-brass" href="{aroot}{TOOLKIT["zip"]}" download>{"نزّل كل شيء" if lang == "ar" else "Download everything"} &middot; ZIP {zip_kb} KB</a>
       <a class="btn btn-ghost" href="{aroot}{spath}" download>{sname[lang]} &middot; DOCX</a>
@@ -947,7 +948,9 @@ def main():
                                   f'{rows}</div></section>')
                 inner = "".join(blocks)
                 ld = [breadcrumb("book", lang, canon, title)]
-                head_extra = "".join(f"<p>{x}</p>" for x in ref["intro"][lang])
+                head_extra = "".join(f"<p>{x}</p>" for x in ref["intro"][lang]) + (
+                    '<p class="ref-note">آخر مراجعة: ديسمبر 2026.</p>' if lang == "ar"
+                    else '<p class="ref-note">Last checked December 2026.</p>')
 
             else:  # the Claude skill
                 steps = "".join(

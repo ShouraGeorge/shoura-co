@@ -237,17 +237,17 @@ SKILL_PAGE = {
                  "يعطيك نصائح عامة عن كتابة العروض."},
   "body": {"en": [
       "With it installed, you can say “I've got a tender pack, where do I start” and Claude "
-      "will run the three passes in the right order, quote clauses instead of inventing them, "
+      "will run the four passes in the right order, quote clauses instead of inventing them, "
       "mark what it could not find as NOT STATED, and tell you which parts you still have to "
       "verify yourself.",
       "It also refuses one thing on purpose: it will not draft a message to a person you are "
-      "building a relationship with. That is the one place the book says not to use these tools."],
+      "building a relationship with. Those messages are read closely by one person, and generic wording does the most damage there."],
     "ar": [
       "بعد تثبيتها تستطيع أن تقول «عندي كرّاسة مناقصة، أبدأ من أين؟» فيجري Claude القراءات "
-      "الثلاث بترتيبها الصحيح، ويقتبس البنود بدل أن يخترعها، ويضع علامة «غير مذكور» على ما لم "
+      "الأربع بترتيبها الصحيح، ويقتبس البنود بدل أن يخترعها، ويضع علامة «غير مذكور» على ما لم "
       "يجده، ويخبرك بما يبقى عليك أنت التحقّق منه.",
-      "وترفض شيئًا واحدًا عن عمد: لن تصوغ رسالة إلى شخص تبني معه علاقة. وهذا هو الموضع الوحيد "
-      "الذي يقول فيه الكتاب ألّا تستخدم هذه الأدوات فيه."]},
+      "وترفض شيئًا واحدًا عن عمد: لن تصوغ رسالة إلى شخص تبني معه علاقة. فهذا نوع الرسائل "
+      "الذي يقرؤه شخص واحد بعناية، وفيه تضرّ الصياغة العامة أكثر من أي مكان آخر."]},
   "install": [
     ({"en": "Claude apps and claude.ai", "ar": "تطبيقات Claude وclaude.ai"},
      {"en": "Settings → Capabilities → Skills → upload SKILL.md. Wording varies between versions; look for Skills.",
