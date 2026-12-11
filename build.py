@@ -720,11 +720,12 @@ def main():
                 "name": title, "alternativeHeadline": sub,
                 "author": {"@id": SITE + "/#person"},
                 "inLanguage": "en", "bookEdition": "First edition",
-                "datePublished": "2026", "url": canon,
+                "datePublished": "2027", "url": canon,
                 "image": f"{SITE}/{bk['cover']}",
-                "numberOfPages": 368,
+                "numberOfPages": 254,
                 "about": ["Tenders", "Requests for Proposal", "Business Development",
-                          "Proposal Writing", "Public Procurement", "Bid Management"],
+                          "Proposal Writing", "Public Procurement", "Bid Management",
+                          "United Nations Procurement", "UNGM"],
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
             }, breadcrumb("book", lang, canon, title)]
 
@@ -806,9 +807,10 @@ def main():
                     f'<a class="tk-row" href="{aroot}assets/toolkit/{g["slug"]}/{fn}" download>'
                     f'<span class="tk-ext">{fn.rsplit(".", 1)[1].upper()}</span>'
                     f'<span class="tk-main"><b>{nen if lang == "en" else nar}</b>'
-                    f'<span>{den if lang == "en" else dar}</span></span>'
+                    f'<span>{("الفصل " if lang == "ar" else "Chapter ") + str(chn)} &middot; '
+                    f'{den if lang == "en" else dar}</span></span>'
                     f'<span class="tk-dl" aria-hidden="true">&#8595;</span></a>'
-                    for fn, nen, nar, den, dar in g["tools"])
+                    for fn, nen, nar, den, dar, chn in g["tools"])
                 groups.append(
                     f'<section class="tk-grp"><h2><span class="tk-n">{g["n"]}</span>'
                     f'{g["t"][lang]}</h2><div class="tk-list">{rows}</div></section>')
@@ -817,11 +819,11 @@ def main():
                          if lang == "ar" else
                          "Nothing here asks for an email address and nothing here costs anything. "
                          "If you have the book, these are yours.")
-            lede_line = ("اثنتان وعشرون أداة، واحدة لكل فصل، ومعها ثلاثة أمثلة محلولة من مناقصة واحدة، "
-                         "ورفّ مراجع، ومهارة تُعلِّم Claude المنهج."
+            lede_line = ("خمس وعشرون أداة، واحدة في نهاية كل فصل، مرتّبة بأجزاء الكتاب الخمسة — "
+                         "قابلة للتعديل، ومُحدَّثة هنا كلما تغيّرت القواعد والبوابات."
                          if lang == "ar" else
-                         "Twenty-two tools, one per chapter, plus three worked examples from a single "
-                         "bid, a reference shelf and a skill that teaches Claude the method.")
+                         "Twenty-five tools, one at the end of every chapter, arranged by the book's "
+                         "five parts — editable, and kept up to date here as rules and portals change.")
             calc_line = ("الجداول تحسب تلقائيًا: ضع أرقامك في الخلايا المظلّلة واترك الباقي. وأوراق العمل "
                          "للملء بخطّ اليد أو على الشاشة، أيّهما أنسب لك."
                          if lang == "ar" else
@@ -963,9 +965,7 @@ def main():
                 ld = [breadcrumb("book", lang, canon, title)]
                 head_extra = ""
 
-            dl = (f'<p class="ref-dl"><a href="{aroot}{ref["doc"]}" download>'
-                  f'{"نزّل هذه الصفحة كملف Word" if lang == "ar" else "Download this as a Word file"}</a></p>'
-                  if kind != "skill" else "")
+            dl = ""  # the 2027 toolkit has no Word copies of the reference pages
 
             rbody = f'''
 <div class="art-hero">
@@ -1004,6 +1004,18 @@ def main():
         "/book                /win-engine/          301",
         "/ar/winengine/toolkit /ar/win-engine/toolkit 301",
         "/ar/toolkit          /ar/win-engine/toolkit 301",
+        # The 2026 draft toolkit lived in other folders. Its files are gone;
+        # anything that still points at them lands on the current toolkit.
+        "/assets/toolkit/01-discover/*          /win-engine/toolkit   301",
+        "/assets/toolkit/02-evaluate/*          /win-engine/toolkit   301",
+        "/assets/toolkit/03-position/*          /win-engine/toolkit   301",
+        "/assets/toolkit/04-decode/*            /win-engine/toolkit   301",
+        "/assets/toolkit/05-build/*             /win-engine/toolkit   301",
+        "/assets/toolkit/06-win/*               /win-engine/toolkit   301",
+        "/assets/toolkit/07-automate-improve/*  /win-engine/toolkit   301",
+        "/assets/toolkit/08-worked-examples/*   /win-engine/toolkit   301",
+        "/assets/toolkit/09-reference/R1_Where_Tenders_Are_Published.docx /win-engine/where-tenders-are-published 301",
+        "/assets/toolkit/09-reference/R2_Glossary.docx /win-engine/glossary 301",
         "",
     ]))
 
@@ -1108,7 +1120,7 @@ def llms_txt(posts, products, projects):
     for bk in BOOKS:
         lines.append(f"- [{strip_tags(bk['title']['en'])}]({SITE}/{bk['slug']}/) — "
                      f"{strip_tags(bk['subtitle']['en'])}. {strip_tags(bk['lede']['en'])} "
-                     f"22 chapters, 8 parts, 22 tools. First edition 2026. "
+                     f"25 chapters, 5 parts, 25 tools. First edition 2027. "
                      f"Toolkit: {SITE}/{bk['slug']}/toolkit")
     lines += ["", "## Selected work (case studies)"]
     for pr in projects:

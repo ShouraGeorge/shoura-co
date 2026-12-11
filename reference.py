@@ -48,8 +48,8 @@ GLOSSARY = {
     ]},
     {"t": {"en": "Money and security", "ar": "المال والضمانات"}, "terms": [
       ("Bid security / bid bond / provisional guarantee", "التأمين الابتدائي / خطاب ضمان دخول المناقصة",
-       "A guarantee that you will not withdraw your bid or refuse to sign. Usually a stated percentage of the estimated value — which is how Chapter 16 derives the buyer's budget from it.",
-       "ضمان بألّا تسحب عرضك أو تمتنع عن التوقيع. وعادةً نسبة معلنة من القيمة التقديرية — ومنها يستنتج الفصل السادس عشر ميزانية الجهة."),
+       "A guarantee that you will not withdraw your bid or refuse to sign. Usually a stated percentage of the estimated value, so it also tells you roughly what the buyer expects to spend.",
+       "ضمان بألّا تسحب عرضك أو تمتنع عن التوقيع. وعادةً نسبة معلنة من القيمة التقديرية ، ولذلك يدلّك تقريبًا على ما تتوقّع الجهة إنفاقه."),
       ("Performance guarantee / performance bond", "التأمين النهائي / خطاب ضمان حسن التنفيذ",
        "A guarantee issued after award, against delivery. Larger than the bid security, and it ties up facility for the life of the contract.",
        "ضمان يُصدَر بعد الترسية مقابل التنفيذ. أكبر من التأمين الابتدائي، ويُجمِّد جزءًا من تسهيلاتك طوال مدة العقد."),
@@ -100,8 +100,8 @@ GLOSSARY = {
        "The firm currently holding the work. Has information you do not and a record you can sometimes read in a published evaluation.",
        "الشركة القائمة على العمل حاليًا. لديها معلومات ليست لديك، وسجلٌّ قد تقرؤه أحيانًا في تقييم منشور."),
       ("Debarment / exclusion", "الحظر / الاستبعاد",
-       "A formal bar on bidding, imposed by a buyer or a bank. Applies to your partners too, which is why Chapter 9 screens them.",
-       "منع رسمي من التقدّم تفرضه جهة أو بنك. ويسري على شركائك أيضًا، ولهذا يفحصهم الفصل التاسع."),
+       "A formal bar on bidding, imposed by a buyer or a bank. Applies to your partners too, so screen them before you sign anything.",
+       "منع رسمي من التقدّم تفرضه جهة أو بنك. ويسري على شركائك أيضًا، فافحصهم قبل أن توقّع أي شيء."),
     ]},
     {"t": {"en": "After submission", "ar": "بعد التسليم"}, "terms": [
       ("Bid validity", "مدة سريان العرض",
