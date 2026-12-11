@@ -17,9 +17,9 @@ BOOKS = [
 
   "title":    {"en": "The Win Engine", "ar": "The Win Engine"},
   "subtitle": {"en": "How to Find, Evaluate and Win Business Opportunities — Tenders, RFPs, "
-                     "Proposals, Partnerships and AI-Powered Bidding",
+                     "Proposals and Partnerships, with AI Used Safely",
                "ar": "كيف تكتشف فرص الأعمال وتقيّمها وتفوز بها — المناقصات وطلبات العروض "
-                     "والعروض الفنية والشراكات والتقديم بمعاونة الذكاء الاصطناعي"},
+                     "والعروض الفنية والشراكات، مع استخدام آمن للذكاء الاصطناعي"},
   "edition":  {"en": "First edition · 2027", "ar": "الطبعة الأولى · 2027"},
 
   "lede": {
