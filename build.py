@@ -722,7 +722,7 @@ def main():
                 "inLanguage": "en", "bookEdition": "First edition",
                 "datePublished": "2027", "url": canon,
                 "image": f"{SITE}/{bk['cover']}",
-                "numberOfPages": 254,
+                "numberOfPages": 256,
                 "about": ["Tenders", "Requests for Proposal", "Business Development",
                           "Proposal Writing", "Public Procurement", "Bid Management",
                           "United Nations Procurement", "UNGM"],
