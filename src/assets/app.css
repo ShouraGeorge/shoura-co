@@ -193,7 +193,11 @@ html[dir="rtl"] .marquee span{letter-spacing:.04em;text-transform:none;font-fami
 .figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e)}
 .figure:hover img{transform:scale(1.04)}
 .figure.tall{aspect-ratio:4/5}
-.figure.wide{aspect-ratio:16/9}
+.figure.wide{aspect-ratio:3/2}
+/* A standing portrait inside a landscape frame is cropped from its middle by
+   default, which cut the face off the About photo entirely. 3/2 keeps more
+   height than 16/9, and .top anchors the crop near the head. */
+.figure img.top{object-position:center 10%}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:860px){.duo{grid-template-columns:1fr;gap:16px}}
 .fig-cap{position:absolute;inset-inline-start:0;bottom:0;padding:16px 20px;
