@@ -223,6 +223,96 @@ function checkoutUrl(){
 }
 
 /* ---------------- reveals ---------------- */
+/* ---------------- motion ----------------
+   The reveal system was already here, but nothing in the markup ever used
+   its stagger delays or its word animation, so every grid arrived as one
+   block. These read the structure the build already writes and wire both
+   up, which keeps the HTML clean and means a page with no JS simply shows
+   everything at once rather than hiding it. */
+const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+/* Grids whose children should arrive one after another. */
+const STAGGER = ".svc,.work,.prods,.posts,.nfc-feats,.steps,.pfacts,.bk-stats,.clients,.pgal,.duo";
+
+function initStagger(){
+  $$(STAGGER).forEach(grid => {
+    const kids = Array.from(grid.children).filter(k => k.nodeType === 1);
+    if (kids.length < 2) return;
+    /* A container that reveals as one block hides the order of its cards,
+       so the reveal moves down to the children. */
+    grid.classList.remove("rv");
+    kids.forEach((k, i) => {
+      if (!k.classList.contains("rv")) k.classList.add("rv");
+      k.style.setProperty("--d", Math.min(i, 7));
+    });
+  });
+}
+
+function initFigures(){
+  $$(".figure").forEach(f => { if (!f.classList.contains("rv")) f.classList.add("rv"); });
+}
+
+/* The home headline arrives word by word. Only leaf text is split, so the
+   <em> that carries the brass italic keeps its words inside it. */
+function splitWords(h){
+  if (!h || h.dataset.split) return;
+  h.dataset.split = "1";
+  (function walk(node){
+    Array.from(node.childNodes).forEach(n => {
+      if (n.nodeType === 3){
+        if (!n.textContent.trim()) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (!w.trim()){ frag.appendChild(document.createTextNode(w)); return; }
+          const s = document.createElement("span");
+          s.textContent = w;
+          frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  })(h);
+  h.classList.add("reveal-words");
+  $$("span", h).forEach((s, i) => { s.style.animationDelay = (0.055 * i + 0.12).toFixed(3) + "s"; });
+}
+
+function initHeadline(){
+  if (REDUCED) return;
+  splitWords($(".hero h1"));
+}
+
+/* The book's figures count up when they come into view. Anything that is
+   not a plain number is left exactly as the build wrote it. */
+function initCounters(){
+  if (REDUCED || !("IntersectionObserver" in window)) return;
+  const targets = $$(".bk-st b").filter(el => {
+    const t = el.textContent.trim();
+    if (!/^\d[\d,]*$/.test(t)) return false;
+    const n = parseInt(t.replace(/,/g, ""), 10);
+    if (!n || n > 100000) return false;
+    el.dataset.end = n;
+    el.textContent = "0";
+    return true;
+  });
+  if (!targets.length) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, end = +el.dataset.end, t0 = performance.now(), dur = 900;
+    (function step(now){
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }), { threshold: 0.6 });
+  targets.forEach(el => io.observe(el));
+}
+
+function initMotion(){
+  initStagger(); initFigures(); initHeadline(); initCounters();
+}
+
 function observeReveals(){
   const items = $$(".rv:not(.in)");
   if (!("IntersectionObserver" in window)){ items.forEach(e => e.classList.add("in")); return; }
@@ -293,7 +383,7 @@ function initFrameFallback(){
       document.querySelector("footer").innerHTML = doc.querySelector("footer").innerHTML;
       document.title = doc.title;
       window.scrollTo(0, 0);
-      paintArtwork(); observeReveals(); initForm(); wireHeader();
+      paintArtwork(); initMotion(); observeReveals(); initForm(); wireHeader();
       $$(".rv").forEach(el => el.classList.add("in"));
     } catch(err){ location.href = href; }
   });
@@ -325,15 +415,23 @@ function init(){
     if (prod){ openProduct(prod.getAttribute("data-id")); return; }
   });
 
+  let ticking = false;
   window.addEventListener("scroll", () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    const bar = $("#progress");
-    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-    document.querySelector("header").classList.toggle("solid", h.scrollTop > 40);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const bar = $("#progress");
+      if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      const hd = document.querySelector("header");
+      if (hd) hd.classList.toggle("solid", h.scrollTop > 40);
+    });
   }, { passive: true });
 
   initForm();
+  initMotion();
   observeReveals();
   initFrameFallback();
 }
