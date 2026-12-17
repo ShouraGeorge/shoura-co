@@ -139,6 +139,23 @@ section.tight{padding:76px 0}
 .tint{background:var(--ivory)}
 .sec-head{max-width:74ch;margin-bottom:62px}
 
+/* ---------- about narrative ----------
+   A role is its name, the years it ran, and its paragraphs. The years sit
+   under the name rather than beside it, so the column keeps one measure in
+   both languages instead of reflowing when Arabic runs longer. */
+.role{margin-top:54px}
+.role:first-child{margin-top:0}
+.role h3{font-size:1.2rem;margin-bottom:6px}
+.role .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--brass-ink);margin-bottom:15px}
+.prose p{margin-top:17px;color:var(--muted)}
+.prose>p:first-child{margin-top:0}
+.prose ul{margin-top:20px;padding-inline-start:20px}
+.prose li{margin-top:13px;color:var(--muted);max-width:68ch}
+.prose li b{color:var(--graphite);font-weight:600}
+/* A photograph set between chapters, aligned with the column it interrupts. */
+.plate{margin-top:54px}
+
 /* ---------- page hero (inner pages) ---------- */
 .phero{background:var(--teal-deep);color:var(--ivory);padding:92px 0 78px;position:relative;overflow:hidden}
 .phero::after{content:"";position:absolute;inset-inline-end:-10%;top:-60%;width:50%;height:220%;
