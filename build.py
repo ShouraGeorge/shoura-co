@@ -111,7 +111,7 @@ META = {
    "en": ("Contact Shoura George — Business Development, Cairo, Egypt",
           "Describe what your business is working on. A short call, then a written scope with costs before anything starts. Email, WhatsApp or the form."),
    "ar": ("تواصل مع شوره جورج — تطوير أعمال، القاهرة، مصر",
-          "اوصف ما يعمل عليه نشاطك. مكالمة قصيرة، ثم نطاق عمل مكتوب بالتكلفة قبل أن يبدأ أي شيء. بالبريد أو واتساب أو عبر النموذج.")},
+          "صِف ما يعمل عليه نشاطك. مكالمة قصيرة، ثم نطاق عمل مكتوب بالتكلفة قبل أن يبدأ أي شيء. بالبريد أو واتساب أو عبر النموذج.")},
 }
 
 NAV = [
@@ -697,7 +697,7 @@ def main():
 <div class="article"><div class="narrow art-body">
   <dl class="pfacts">{facts}</dl>
   {"".join(secs)}
-  <h2>{"الشغل نفسه" if lang=="ar" else "The work"}</h2>
+  <h2>{"العمل نفسه" if lang=="ar" else "The work"}</h2>
   <div class="pgal">{gal}</div>
   <div class="status pstat"><b>{"الحالة:" if lang=="ar" else "Status:"}</b>
     <span> {L(pr["status"])}</span></div>
