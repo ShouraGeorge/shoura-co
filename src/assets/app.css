@@ -153,8 +153,25 @@ section.tight{padding:76px 0}
 .prose ul{margin-top:20px;padding-inline-start:20px}
 .prose li{margin-top:13px;color:var(--muted);max-width:68ch}
 .prose li b{color:var(--graphite);font-weight:600}
-/* A photograph set between chapters, aligned with the column it interrupts. */
-.plate{margin-top:54px}
+/* The narrative runs in two columns: the section's heading holds the outer
+   one and stays put while its prose scrolls past in the inner one. One
+   column of text 700px wide inside a 1240px page reads as a ribbon with
+   empty margins, and widening the paragraph instead would push the line
+   past what is comfortable to read. Grid order is logical, so the heading
+   sits left in English and right in Arabic without a separate rule. */
+.narrative{display:grid;grid-template-columns:minmax(200px,286px) minmax(0,1fr);
+  column-gap:78px;align-items:start}
+.narrative>.sec-head{margin-bottom:0;position:sticky;top:calc(var(--nav-h) + 34px)}
+.narrative>.sec-head h2{font-size:clamp(1.55rem,2.3vw,2.05rem)}
+.narrative>.prose{max-width:72ch}
+/* A photograph between chapters spans both columns, so the page alternates
+   a measured column of text with a picture the full width of the page. */
+.narrative>.plate{grid-column:1 / -1;margin-top:62px}
+@media(max-width:900px){
+  .narrative{display:block}
+  .narrative>.sec-head{position:static;margin-bottom:40px}
+  .narrative>.plate{margin-top:46px}
+}
 
 /* ---------- page hero (inner pages) ---------- */
 .phero{background:var(--teal-deep);color:var(--ivory);padding:92px 0 78px;position:relative;overflow:hidden}
