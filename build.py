@@ -320,7 +320,13 @@ def main():
         "alternateName": ["شوره جورج", "شورة جورج", "شورى جورج", "شوري جورج",
                           "Shoura", "شوره"],
         "url": SITE, "email": CONTACT, "telephone": PHONE,
-        "image": SITE + "/assets/img/ph-about.jpg",
+        # A bare URL leaves a search engine to fetch the file before it knows
+        # whether the picture is worth showing. Declared size and caption let it
+        # decide from the markup, and name whose face this is.
+        "image": {"@type": "ImageObject",
+                  "url": SITE + "/assets/img/ph-about.jpg",
+                  "width": 1500, "height": 1000,
+                  "caption": "Shoura George"},
         "jobTitle": "Business Development & Project Manager",
         "sameAs": [u for _, u, _, _ in ACTIVE_SOCIAL if "wa.me" not in u],
         "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"},
@@ -366,6 +372,9 @@ def main():
     def shell(lang, lroot, aroot, title, desc, canon, alt_abs, alt_local, body,
               jsonld=None, og_type="website", page_key=""):
         rtl = lang == "ar"
+        # The page that is about the person carries the card with his face;
+        # every other page carries the house cover.
+        og_file = "og-about.jpg" if page_key == "about" else "og-cover.jpg"
         canon, alt_abs = tidy(canon), tidy(alt_abs)
         CSS_FILE, APP_FILE, CONTENT_FILE = (
             ASSETS["app.css"], ASSETS["app.js"], ASSETS["content.js"])
@@ -396,13 +405,13 @@ def main():
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/img/og-cover.jpg">
+<meta property="og:image" content="{SITE}/assets/img/{og_file}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{SITE}/assets/img/og-cover.jpg">
+<meta name="twitter:image" content="{SITE}/assets/img/{og_file}">
 <meta name="theme-color" content="#0E2A29">
 <link rel="icon" href="{aroot}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{aroot}assets/img/apple-touch-icon.png">
@@ -1053,11 +1062,40 @@ def main():
     write(os.path.join(DIST, "404.html"), html404)
 
     # ------------------------------------------------ sitemap / robots / llms
+    # Pictures were reachable only by crawling the pages that hold them, so the
+    # sitemap now names them too, read back out of the files just written rather
+    # than kept in a second list that would drift from the markup.
+    by_page = {}
+    for root, _dirs, files in os.walk(DIST):
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            doc = BeautifulSoup(open(os.path.join(root, f), encoding="utf-8").read(),
+                                "html.parser")
+            link = doc.find("link", rel="canonical")
+            if not link:
+                continue
+            seen = []
+            for img in doc.find_all("img"):
+                s = (img.get("src") or "").strip()
+                if not s or s.startswith("data:"):
+                    continue
+                s = SITE + "/assets/" + s.split("assets/", 1)[1] if "assets/" in s else s
+                if s.startswith("http") and s not in seen:
+                    seen.append(s)
+            if seen:
+                by_page[link["href"]] = seen
+
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+          '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for u, freq, pri in urls:
-        sm.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod>"
-                  f"<changefreq>{freq}</changefreq><priority>{pri}</priority></url>")
+        row = [f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod>",
+               f"<changefreq>{freq}</changefreq><priority>{pri}</priority>"]
+        for src in by_page.get(u, [])[:24]:
+            row.append(f"<image:image><image:loc>{src}</image:loc></image:image>")
+        row.append("</url>")
+        sm.append("".join(row))
     sm.append("</urlset>")
     write(os.path.join(DIST, "sitemap.xml"), "\n".join(sm))
 
