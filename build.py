@@ -743,6 +743,19 @@ def main():
                           "Proposal Writing", "Public Procurement", "Bid Management",
                           "United Nations Procurement", "UNGM"],
                 "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+                "workExample": [
+                    {"@type": "Book", "bookFormat": "https://schema.org/EBook",
+                     "url": "https://www.amazon.com/dp/B0HWG5G78N",
+                     "offers": {"@type": "Offer", "price": "9.99", "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://www.amazon.com/dp/B0HWG5G78N"}},
+                    {"@type": "Book", "bookFormat": "https://schema.org/Paperback",
+                     "isbn": "9798152636727", "numberOfPages": 256,
+                     "url": "https://www.amazon.com/dp/B0HWGN14MG",
+                     "offers": {"@type": "Offer", "price": "24.99", "priceCurrency": "USD",
+                                "availability": "https://schema.org/InStock",
+                                "url": "https://www.amazon.com/dp/B0HWGN14MG"}},
+                ],
             }, breadcrumb("book", lang, canon, title)]
 
             stats = "".join(f'<div class="bk-st"><b>{n}</b><span>{L(lab)}</span></div>'
@@ -770,7 +783,7 @@ def main():
             if bk.get("retailers"):
                 buy = "".join(
                     f'<a class="btn btn-brass" href="{u}" target="_blank" rel="noopener">'
-                    f'{("اشترِ من " if lang == "ar" else "Buy on ") + n}</a>'
+                    f'{("اشترِ من " if lang == "ar" else "Buy on ") + (L(n) if isinstance(n, dict) else n)}</a>'
                     for n, u in bk["retailers"])
                 buy += (f'<a class="btn btn-ghost" href="{lroot}contact.html">'
                         f'{"تواصل مع المؤلف" if lang == "ar" else "Contact the author"}</a>')

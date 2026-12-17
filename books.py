@@ -43,8 +43,11 @@ BOOKS = [
   # Retailers — filled in as each listing goes live. Empty ones are skipped,
   # so the page never shows a dead "buy" button.
   "retailers": [
-    # ("Amazon",       "https://..."),
-    # ("Google Books", "https://..."),
+    ({"en": "Amazon (Kindle)", "ar": "أمازون (كيندل)"},
+     "https://www.amazon.com/dp/B0HWG5G78N"),
+    ({"en": "Amazon (Paperback)", "ar": "أمازون (نسخة ورقية)"},
+     "https://www.amazon.com/dp/B0HWGN14MG"),
+    # ("Google Play",  "https://..."),   # add when the Google listing goes live
   ],
 
   "sections": [
