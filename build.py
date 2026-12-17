@@ -154,6 +154,13 @@ def resolve(node, lang):
             el.append(child)
         for a in ("data-en", "data-ar"):
             el.attrs.pop(a, None)
+    # Alt text is a string on the page like any other, so it switches language
+    # with the page. English alt on an Arabic page describes his photographs to
+    # a reader, and to an image search, in the wrong language.
+    for el in node.select("[data-alt-en]"):
+        el["alt"] = el.get("data-alt-ar" if lang == "ar" else "data-alt-en", "")
+        for k in ("data-alt-en", "data-alt-ar"):
+            el.attrs.pop(k, None)
     for el in node.select("[data-ph-en]"):
         el["placeholder"] = el.get("data-ph-ar" if lang == "ar" else "data-ph-en", "")
     return node
@@ -324,7 +331,7 @@ def main():
         # whether the picture is worth showing. Declared size and caption let it
         # decide from the markup, and name whose face this is.
         "image": {"@type": "ImageObject",
-                  "url": SITE + "/assets/img/ph-about.jpg",
+                  "url": SITE + "/assets/img/shoura-george-portrait.jpg",
                   "width": 1500, "height": 1000,
                   "caption": "Shoura George"},
         "jobTitle": "Business Development & Project Manager",
