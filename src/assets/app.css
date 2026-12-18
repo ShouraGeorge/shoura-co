@@ -145,7 +145,10 @@ section.tight{padding:76px 0}
    both languages instead of reflowing when Arabic runs longer. */
 .role{margin-top:54px}
 .role:first-child{margin-top:0}
-.role h3{font-size:1.34rem;margin-bottom:7px}
+.role h3{font-size:1.4rem;margin-bottom:7px}
+/* html[dir=rtl] h3 outranks a bare .role h3, so Arabic needs its own
+   rule here — without it the chapter heading lands below the body copy. */
+html[dir="rtl"] .role h3{font-size:1.42rem}
 .role .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;
   text-transform:uppercase;color:var(--brass-ink);margin-bottom:15px}
 .prose p{margin-top:17px;color:var(--muted)}
