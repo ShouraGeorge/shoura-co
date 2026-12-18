@@ -145,7 +145,7 @@ section.tight{padding:76px 0}
    both languages instead of reflowing when Arabic runs longer. */
 .role{margin-top:54px}
 .role:first-child{margin-top:0}
-.role h3{font-size:1.2rem;margin-bottom:6px}
+.role h3{font-size:1.34rem;margin-bottom:7px}
 .role .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;
   text-transform:uppercase;color:var(--brass-ink);margin-bottom:15px}
 .prose p{margin-top:17px;color:var(--muted)}
@@ -164,6 +164,19 @@ section.tight{padding:76px 0}
 .narrative>.sec-head{margin-bottom:0;position:sticky;top:calc(var(--nav-h) + 34px)}
 .narrative>.sec-head h2{font-size:clamp(1.55rem,2.3vw,2.05rem)}
 .narrative>.prose{max-width:72ch}
+/* The About page is a long read, so its body copy runs larger than the
+   17px site default and with more leading. Arabic is set larger again:
+   the script has no clear x-height to carry a small size, and its
+   diacritics need the extra line space. */
+.narrative>.prose{font-size:1.16rem;line-height:1.85}
+html[dir="rtl"] .narrative>.prose{font-size:1.26rem;line-height:2}
+.narrative>.prose p{margin-top:21px}
+.narrative>.prose ul{margin-top:24px}
+.narrative>.prose li{margin-top:15px}
+@media(max-width:560px){
+  .narrative>.prose{font-size:1.06rem;line-height:1.78}
+  html[dir="rtl"] .narrative>.prose{font-size:1.12rem;line-height:1.9}
+}
 /* A photograph between chapters spans both columns, so the page alternates
    a measured column of text with a picture the full width of the page. */
 .narrative>.plate{grid-column:1 / -1;margin-top:62px}
