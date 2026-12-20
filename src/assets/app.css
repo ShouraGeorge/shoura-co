@@ -143,14 +143,20 @@ section.tight{padding:76px 0}
    A role is its name, the years it ran, and its paragraphs. The years sit
    under the name rather than beside it, so the column keeps one measure in
    both languages instead of reflowing when Arabic runs longer. */
-.role{margin-top:54px}
-.role:first-child{margin-top:0}
-.role h3{font-size:1.4rem;margin-bottom:7px}
+/* The experience entries on the About page. Named .tenure, not .role:
+   a .role badge further down this sheet used to win the cascade and set
+   these paragraphs to 10.7px. */
+.tenure{margin-top:54px}
+.tenure:first-child{margin-top:0}
+.tenure h3{font-size:1.4rem;margin-bottom:7px}
 /* html[dir=rtl] h3 outranks a bare .role h3, so Arabic needs its own
    rule here — without it the chapter heading lands below the body copy. */
-html[dir="rtl"] .role h3{font-size:1.42rem}
-.role .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;
+html[dir="rtl"] .tenure h3{font-size:1.42rem}
+.tenure .when{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;
   text-transform:uppercase;color:var(--brass-ink);margin-bottom:15px}
+/* Eastern Arabic numerals carry less weight than Latin ones at the same
+   size, and the tracking that suits a Latin label is too much here. */
+html[dir="rtl"] .tenure .when{font-size:.84rem;letter-spacing:.08em}
 .prose p{margin-top:17px;color:var(--muted)}
 .prose>p:first-child{margin-top:0}
 .prose ul{margin-top:20px;padding-inline-start:20px}

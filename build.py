@@ -8,7 +8,7 @@ hreflang alternates, Open Graph tags and JSON-LD.
 
     python3 build.py            -> writes ./dist
 """
-import json, os, re, shutil, datetime, hashlib
+import json, os, re, shutil, datetime, hashlib, subprocess, sys
 from bs4 import BeautifulSoup
 from projects import PROJECTS
 from books import BOOKS
@@ -278,6 +278,72 @@ def breadcrumb(key, lang, canon, title=None):
             "itemListElement": items}
 
 
+# Widths that tools/make-variants.py writes next to each photograph, and the
+# slot each kind of picture actually occupies. Measured in a browser rather
+# than guessed: a "sizes" that overstates the slot hands phones a desktop
+# file, which is the whole problem this is here to fix.
+SIZES = (
+    ("plate",    "(max-width: 900px) 92vw, 1260px"),
+    ("case-img", "(max-width: 700px) 78vw, (max-width: 1100px) 46vw, 570px"),
+    ("work",     "(max-width: 700px) 78vw, (max-width: 1100px) 46vw, 570px"),
+    ("figure",   "(max-width: 900px) 92vw, 610px"),
+)
+DEFAULT_SIZES = "(max-width: 900px) 92vw, 800px"
+
+
+def responsive_images():
+    """Point every photograph at its WebP variants.
+
+    A phone was downloading the same file a desktop gets. The variants exist
+    on disk; this writes them into srcset and leaves the browser to choose.
+    Images with no variants (logos, icons, og cards) are left alone.
+    """
+    import glob
+    for root, _dirs, files in os.walk(DIST):
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            path = os.path.join(root, f)
+            doc = BeautifulSoup(open(path, encoding="utf-8").read(), "html.parser")
+            touched = False
+            first = True
+            for img in doc.find_all("img"):
+                src = (img.get("src") or "").strip()
+                if "assets/img/" not in src or src.endswith(".svg"):
+                    continue
+                rel = src.split("assets/img/", 1)[1]
+                stem, _ext = os.path.splitext(rel)
+                disk = sorted(glob.glob(os.path.join("src/assets/img",
+                                                     stem + "-[0-9]*.webp")))
+                widths = []
+                for d in disk:
+                    tail = os.path.basename(d).rsplit("-", 1)[1][:-5]
+                    if tail.isdigit():
+                        widths.append(int(tail))
+                if not widths:
+                    continue
+                widths.sort()
+                base = src.split("assets/img/", 1)[0] + "assets/img/"
+                img["srcset"] = ", ".join(f"{base}{stem}-{w}.webp {w}w" for w in widths)
+                img["src"] = f"{base}{stem}-{widths[-1]}.webp"
+                cls = " ".join(img.parent.get("class", []) or []) + " " + \
+                      " ".join((img.parent.parent.get("class", []) or [])
+                               if img.parent.parent else [])
+                img["sizes"] = next((v for k, v in SIZES if k in cls), DEFAULT_SIZES)
+                if not img.get("decoding"):
+                    img["decoding"] = "async"
+                # The first photograph on a page is the one the visitor waits
+                # for. Deferring it costs a round trip at exactly the wrong
+                # moment, which is what lazy-loading the opening work card did.
+                if first:
+                    del img["loading"]
+                    img["fetchpriority"] = "high"
+                    first = False
+                touched = True
+            if touched:
+                write(path, str(doc))
+
+
 def main():
     data = json.load(open("src/content.json", encoding="utf-8"))
     POSTS, PRODUCTS, CATS = data["POSTS"], data["PRODUCTS"], data["SHOP_CATS"]
@@ -286,7 +352,24 @@ def main():
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
-    shutil.copytree("src/assets", os.path.join(DIST, "assets"))
+    # Variants first: a photograph added since the last build would otherwise
+    # ship at full size with no srcset, and nothing would say so.
+    subprocess.run([sys.executable, "-I", "tools/make-variants.py"],
+                   check=True, stdout=subprocess.DEVNULL)
+
+    # The original JPEGs stay in src as the masters the variant script reads,
+    # but shipping them too would put a second copy of every photograph on the
+    # CDN that nothing requests.
+    def superseded(folder, names):
+        drop = set()
+        for n in names:
+            stem, ext = os.path.splitext(n)
+            if ext.lower() in (".jpg", ".jpeg", ".png") and \
+                    any(x.startswith(stem + "-") and x.endswith(".webp") for x in names):
+                drop.add(n)
+        return drop
+
+    shutil.copytree("src/assets", os.path.join(DIST, "assets"), ignore=superseded)
 
     # Content-hash the three assets that change under a fixed name. Without this
     # a returning visitor keeps whatever app.css their browser cached — the
@@ -1082,6 +1165,8 @@ def main():
     write(os.path.join(DIST, "404.html"), html404)
 
     # ------------------------------------------------ sitemap / robots / llms
+    responsive_images()
+
     # Pictures were reachable only by crawling the pages that hold them, so the
     # sitemap now names them too, read back out of the files just written rather
     # than kept in a second list that would drift from the markup.
@@ -1141,7 +1226,7 @@ def main():
           # picture on screen for everyone who had already loaded it.
           "/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n"
           "/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n"
-          "/assets/img/*\n  Cache-Control: public, max-age=3600\n"
+          "/assets/img/*\n  Cache-Control: public, max-age=86400\n"
           "/assets/*\n  Cache-Control: public, max-age=86400\n"
           "/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
           "  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n")
