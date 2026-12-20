@@ -354,8 +354,13 @@ def main():
     os.makedirs(DIST)
     # Variants first: a photograph added since the last build would otherwise
     # ship at full size with no srcset, and nothing would say so.
-    subprocess.run([sys.executable, "-I", "tools/make-variants.py"],
-                   check=True, stdout=subprocess.DEVNULL)
+    # The variants are committed, so a missing Pillow must not take the whole
+    # deploy down — it only means nothing new was generated this run.
+    r = subprocess.run([sys.executable, "-I", "tools/make-variants.py"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        print("  note: image variants not regenerated —",
+              (r.stderr or "").strip().splitlines()[-1:] or "unknown error")
 
     # The original JPEGs stay in src as the masters the variant script reads,
     # but shipping them too would put a second copy of every photograph on the
