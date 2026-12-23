@@ -899,10 +899,24 @@ def main():
   {"".join(secs)}
   <h2>{"حقيبة الأدوات" if lang=="ar" else "The Toolkit"}</h2>
   <p>{"يأتي مع الكتاب كل نموذج وأمرٍ نصّي وورقة عمل وردت فيه، فارغةً وجاهزةً للاستخدام. "
-      "يجد قارئ الكتاب رابطها بداخله."
+      "رابطها مطبوع داخل الكتاب، وهي متاحة هنا أيضًا."
       if lang=="ar" else
       "Every template, prompt and worksheet in the book comes with it, blank and ready to "
-      "use. Readers find the link inside."}</p>
+      "use. The link is printed inside the book, and they are here too."}</p>
+  <p><a class="btn btn-brass" href="{lroot}win-engine/toolkit">{
+      "افتح حقيبة الأدوات" if lang=="ar" else "Open the toolkit"}</a></p>
+  <h2>{"صفحات مرجعية" if lang=="ar" else "Reference pages"}</h2>
+  <p>{"ثلاث صفحات مفتوحة للجميع، تُقرأ وحدها ولا تحتاج الكتاب."
+      if lang=="ar" else
+      "Three open pages. Each stands on its own and needs no copy of the book."}</p>
+  <ul>
+    <li><a href="{lroot}win-engine/glossary">{
+      "معجم مصطلحات المناقصات" if lang=="ar" else "Glossary of tender terms"}</a></li>
+    <li><a href="{lroot}win-engine/where-tenders-are-published">{
+      "أين تُنشر المناقصات" if lang=="ar" else "Where tenders are published"}</a></li>
+    <li><a href="{lroot}win-engine/claude-skill">{
+      "مهارة The Win Engine لـClaude" if lang=="ar" else "The Win Engine skill for Claude"}</a></li>
+  </ul>
 </div></div>'''
 
             write(os.path.join(DIST, prefix, bk["slug"], "index.html"),
