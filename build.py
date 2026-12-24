@@ -28,7 +28,14 @@ TODAY = datetime.date.today().isoformat()
 
 CONTACT  = "info@shoura.co"
 PHONE    = "+201210103290"
-LINKEDIN = "https://www.linkedin.com/in/shoura-george"
+LINKEDIN = "https://www.linkedin.com/in/shoura-george"   # Shoura himself
+
+# The practice's own channels. These identify SHOURA, not Shoura George, so
+# they belong to the business entity below and not to the person — a company
+# page in a Person's sameAs tells a search engine the two are one thing.
+BRAND_LINKEDIN = "https://www.linkedin.com/company/shouraco/"
+BRAND_FACEBOOK = "https://www.facebook.com/shouraco/"
+BRAND_X        = "https://x.com/shouraco"
 
 # --------------------------------------------------------------------------
 # SOCIAL PROFILES
@@ -38,11 +45,11 @@ LINKEDIN = "https://www.linkedin.com/in/shoura-george"
 # --------------------------------------------------------------------------
 SOCIAL = [
     # key          url                                              label EN      label AR
-    ("linkedin",   LINKEDIN,                                        "LinkedIn",   "لينكدإن"),
+    ("linkedin",   BRAND_LINKEDIN,                                  "LinkedIn",   "لينكدإن"),
+    ("facebook",   BRAND_FACEBOOK,                                  "Facebook",   "فيسبوك"),
+    ("x",          BRAND_X,                                         "X",          "إكس"),
     ("whatsapp",   "https://wa.me/201210103290",                    "WhatsApp",   "واتساب"),
-    ("facebook",   "",                                              "Facebook",   "فيسبوك"),
     ("instagram",  "",                                              "Instagram",  "إنستجرام"),
-    ("x",          "",                                              "X",          "إكس"),
     ("youtube",    "",                                              "YouTube",    "يوتيوب"),
     ("tiktok",     "",                                              "TikTok",     "تيك توك"),
     ("behance",    "",                                              "Behance",    "بيهانس"),
@@ -423,7 +430,7 @@ def main():
                   "width": 1500, "height": 1000,
                   "caption": "Shoura George"},
         "jobTitle": "Business Development & Project Manager",
-        "sameAs": [u for _, u, _, _ in ACTIVE_SOCIAL if "wa.me" not in u],
+        "sameAs": [LINKEDIN],
         "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"},
         "knowsLanguage": ["ar", "en"],
         "knowsAbout": ["Business Development", "Market Research", "Feasibility Studies",
