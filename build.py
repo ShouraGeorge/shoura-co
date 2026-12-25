@@ -907,12 +907,10 @@ def main():
   {"".join(secs)}
   <h2>{"حقيبة الأدوات" if lang=="ar" else "The Toolkit"}</h2>
   <p>{"يأتي مع الكتاب كل نموذج وأمرٍ نصّي وورقة عمل وردت فيه، فارغةً وجاهزةً للاستخدام. "
-      "رابطها مطبوع داخل الكتاب، وهي متاحة هنا أيضًا."
+      "رابطها مطبوع داخل الكتاب."
       if lang=="ar" else
       "Every template, prompt and worksheet in the book comes with it, blank and ready to "
-      "use. The link is printed inside the book, and they are here too."}</p>
-  <p><a class="btn btn-brass" href="{lroot}win-engine/toolkit">{
-      "افتح حقيبة الأدوات" if lang=="ar" else "Open the toolkit"}</a></p>
+      "use. The link is printed inside the book."}</p>
   <h2>{"صفحات مرجعية" if lang=="ar" else "Reference pages"}</h2>
   <p>{"صفحات مفتوحة للجميع، تُقرأ وحدها ولا تحتاج الكتاب."
       if lang=="ar" else
@@ -1012,8 +1010,12 @@ def main():
                             "and ready to use, free with the book."),
                         tcanon, talt, talt_local, tbody,
                         jsonld=[breadcrumb("book", lang, tcanon, "The Win Engine Toolkit")],
-                        page_key="book"))
-            urls.append((tidy(tcanon), "monthly", "0.9"))
+                        page_key="book").replace(
+                      'content="index,follow,max-image-preview:large,max-snippet:-1"',
+                      'content="noindex,nofollow"', 1))
+            # Shoura's rule: this page is for readers of the book. Its address is
+            # printed inside the book and nowhere else, so nothing on the site
+            # links to it, the sitemap leaves it out and search engines skip it.
 
     # ------------------------------------------------ reference pages
     # Each of these can be the first page of the site somebody ever sees, arriving
@@ -1044,9 +1046,7 @@ def main():
                    f'rel="noopener">{"الكتاب على أمازون" if lang == "ar" else "Get it on Amazon"}</a></p>'
                    if kind == "tool" else "") +
                 f'<p><a class="btn {"btn-ghost" if kind == "tool" else "btn-brass"}" href="{lroot}win-engine/">'
-                f'{"عن الكتاب" if lang == "ar" else "About the book"}</a> '
-                f'<a class="btn btn-ghost" href="{lroot}win-engine/toolkit">'
-                f'{"كل الأدوات" if lang == "ar" else "The whole toolkit"}</a></p></div></div>')
+                f'{"عن الكتاب" if lang == "ar" else "About the book"}</a></p></div></div>')
 
             if kind == "glossary":
                 blocks, terms_ld = [], []
@@ -1119,8 +1119,7 @@ def main():
                     f'<div class="bt-out" role="status" aria-live="polite"><span class="eyebrow">{T["res"]}</span>'
                     f'<div class="bt-line"><strong id="btD">{T["left"]}</strong>'
                     f'<span class="bt-tot"><b id="btT">0</b> {T["of"]}</span></div><p id="btP"></p></div>'
-                    f'<p class="bt-act"><button type="reset" class="btn btn-outline">{T["reset"]}</button> '
-                    f'<a class="btn btn-dark" href="{aroot}{ref["sheet"]}" download>{L(ref["dl"])}</a></p></form>'
+                    f'<p class="bt-act"><button type="reset" class="btn btn-outline">{T["reset"]}</button></p></form>'
                     f'<h2>{L(ref["how_h"])}</h2><ul>' + "".join(f"<li>{x}</li>" for x in ref["how"][lang])
                     + f'</ul><p>{L(ref["how_p"])}</p>'
                     + f'<script src="{aroot}assets/{ASSETS["bidtool.js"]}"></script>')
@@ -1334,8 +1333,7 @@ def llms_txt(posts, products, projects):
     for bk in BOOKS:
         lines.append(f"- [{strip_tags(bk['title']['en'])}]({SITE}/{bk['slug']}/) — "
                      f"{strip_tags(bk['subtitle']['en'])}. {strip_tags(bk['lede']['en'])} "
-                     f"25 chapters, 5 parts, 25 tools. First edition 2027. "
-                     f"Toolkit: {SITE}/{bk['slug']}/toolkit")
+                     f"25 chapters, 5 parts, 25 tools. First edition 2027.")
     lines += ["", "## Selected work (case studies)"]
     for pr in projects:
         t = strip_tags(pr["title"]["en"])

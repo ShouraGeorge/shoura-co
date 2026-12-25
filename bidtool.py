@@ -8,7 +8,6 @@ is sent anywhere: it is all worked out in the browser and forgotten on reload.
 
 BIDTOOL = {
   "slug": "bid-no-bid",
-  "sheet": "assets/toolkit/02-choose/06_Bid_Decision_Scorecard.xlsx",
   "title": {"en": "Bid or no bid? A scorecard for deciding",
             "ar": "نتقدّم أم لا؟ بطاقة لقرار دخول المناقصة"},
   "seo": {"en": "Bid / No-Bid Decision Scorecard (free, interactive)",
@@ -84,5 +83,4 @@ BIDTOOL = {
             "ar": "الدرجة حجّة وليست حكمًا. وفائدتها الحقيقية في النقاش الذي تفرضه: كل رقم يجب أن "
                   "تدافع عنه بحقيقة. واتفقوا على الحدود قبل أن تظهر مناقصة تريدونها، وإلا "
                   "ضبطتموها على مقاسها."},
-  "dl": {"en": "Download the Excel version", "ar": "نزّل نسخة Excel"},
 }

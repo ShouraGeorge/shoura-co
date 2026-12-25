@@ -47,4 +47,4 @@ decisions and relationships. It reads, extracts, drafts and criticises — and e
 produces is something you read before anything irreversible happens.
 
 
-The Win Engine · Shoura George · shoura.co/win-engine/toolkit
+The Win Engine · Shoura George · shoura.co/win-engine

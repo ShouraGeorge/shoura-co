@@ -239,7 +239,14 @@ for loc in locs:
     if not exists(pth):
         add("ERR", "sitemap.xml", f"lists non-existent page: {loc}")
 sm_set = {canon_path(url_to_path(l)) for l in locs}
-NOT_IN_SITEMAP = {"404.html"}   # noindex by design
+NOT_IN_SITEMAP = {"404.html",          # noindex by design
+                  "win-engine/toolkit.html", "ar/win-engine/toolkit.html"}
+
+# The toolkit's address is printed inside the book and nowhere else.
+for p in pages:
+    if re.search(r'href="[^"]*win-engine/toolkit["#?.]', open(os.path.join(DIST, p), encoding="utf-8").read()) \
+            and not p.endswith("win-engine/toolkit.html"):
+        add("ERR", p, "links to the toolkit page, which is only for the book")
 for p in pages:
     if p in NOT_IN_SITEMAP:
         continue
