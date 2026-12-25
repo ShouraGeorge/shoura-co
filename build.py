@@ -14,6 +14,7 @@ from projects import PROJECTS
 from books import BOOKS
 from toolkit import TOOLKIT
 from reference import GLOSSARY, SOURCES, SKILL_PAGE
+from bidtool import BIDTOOL
 
 SRC   = "src/template.html"
 DIST  = "dist"
@@ -388,7 +389,7 @@ def main():
     # Cache-Control fix only helps responses served after it, and anyone who
     # visited earlier is pinned for a year. A new filename sidesteps all of it.
     ASSETS = {}
-    for name in ("app.css", "app.js", "content.js"):
+    for name in ("app.css", "app.js", "content.js", "bidtool.js"):
         path = os.path.join(DIST, "assets", name)
         with open(path, "rb") as fh:
             digest = hashlib.sha256(fh.read()).hexdigest()[:10]
@@ -913,10 +914,12 @@ def main():
   <p><a class="btn btn-brass" href="{lroot}win-engine/toolkit">{
       "افتح حقيبة الأدوات" if lang=="ar" else "Open the toolkit"}</a></p>
   <h2>{"صفحات مرجعية" if lang=="ar" else "Reference pages"}</h2>
-  <p>{"ثلاث صفحات مفتوحة للجميع، تُقرأ وحدها ولا تحتاج الكتاب."
+  <p>{"صفحات مفتوحة للجميع، تُقرأ وحدها ولا تحتاج الكتاب."
       if lang=="ar" else
-      "Three open pages. Each stands on its own and needs no copy of the book."}</p>
+      "Open pages. Each stands on its own and needs no copy of the book."}</p>
   <ul>
+    <li><a href="{lroot}win-engine/bid-no-bid">{
+      "نتقدّم أم لا؟ بطاقة لقرار دخول المناقصة" if lang=="ar" else "Bid or no bid? An interactive scorecard"}</a></li>
     <li><a href="{lroot}win-engine/glossary">{
       "معجم مصطلحات المناقصات" if lang=="ar" else "Glossary of tender terms"}</a></li>
     <li><a href="{lroot}win-engine/where-tenders-are-published">{
@@ -1015,7 +1018,8 @@ def main():
     # ------------------------------------------------ reference pages
     # Each of these can be the first page of the site somebody ever sees, arriving
     # on a search for one term. Every one of them ends by pointing at the book.
-    for ref, kind in ((GLOSSARY, "glossary"), (SOURCES, "sources"), (SKILL_PAGE, "skill")):
+    for ref, kind in ((GLOSSARY, "glossary"), (SOURCES, "sources"), (SKILL_PAGE, "skill"),
+                      (BIDTOOL, "tool")):
         for lang in ("en", "ar"):
             lroot, aroot = "../", ("../" if lang == "en" else "../../")
             prefix = "" if lang == "en" else "ar/"
@@ -1023,7 +1027,7 @@ def main():
             canon = f"{SITE}/{prefix}win-engine/{ref['slug']}"
             alt_abs = f"{SITE}/{'' if lang == 'ar' else 'ar/'}win-engine/{ref['slug']}"
             alt_local = aroot + ("ar/" if lang == "en" else "") + "win-engine/" + ref["slug"]
-            title = strip_tags(L(ref["title"]))
+            title = strip_tags(L(ref.get("seo", ref["title"])))
 
             back = (
                 f'<div class="ref-book">'
@@ -1036,7 +1040,10 @@ def main():
                       if lang == "ar" else
                       "This page is part of the book's toolkit. The book is the method it comes "
                       "from — from the first opportunity you hear about to the award letter."}</p>'
-                f'<p><a class="btn btn-brass" href="{lroot}win-engine/">'
+                + (f'<p><a class="btn btn-brass" href="https://www.amazon.com/dp/B0HWG5G78N" target="_blank" '
+                   f'rel="noopener">{"الكتاب على أمازون" if lang == "ar" else "Get it on Amazon"}</a></p>'
+                   if kind == "tool" else "") +
+                f'<p><a class="btn {"btn-ghost" if kind == "tool" else "btn-brass"}" href="{lroot}win-engine/">'
                 f'{"عن الكتاب" if lang == "ar" else "About the book"}</a> '
                 f'<a class="btn btn-ghost" href="{lroot}win-engine/toolkit">'
                 f'{"كل الأدوات" if lang == "ar" else "The whole toolkit"}</a></p></div></div>')
@@ -1089,6 +1096,41 @@ def main():
                 head_extra = "".join(f"<p>{x}</p>" for x in ref["intro"][lang]) + (
                     '<p class="ref-note">آخر مراجعة: ديسمبر 2026.</p>' if lang == "ar"
                     else '<p class="ref-note">Last checked December 2026.</p>')
+
+            elif kind == "tool":
+                T = ref["ui"][lang]
+                i0 = 0 if lang == "en" else 2
+                gates = "".join(
+                    f'<fieldset class="bt-row" data-name="{esc(g[i0])}"><legend><b>{g[i0]}</b>'
+                    f'<span>{g[i0+1]}</span></legend><div class="bt-opts">'
+                    f'<label for="g{n}y"><input type="radio" id="g{n}y" name="g{n}" value="1"><span>{T["yes"]}</span></label>'
+                    f'<label for="g{n}n"><input type="radio" id="g{n}n" name="g{n}" value="0"><span>{T["no"]}</span></label>'
+                    f'</div></fieldset>' for n, g in enumerate(ref["gates"]))
+                qs = "".join(
+                    f'<fieldset class="bt-row" data-name="{esc(q[i0])}"><legend><b>{q[i0]}</b>'
+                    f'<span>{q[i0+1]}</span></legend><div class="bt-opts">'
+                    + "".join(f'<label for="q{n}v{v}"><input type="radio" id="q{n}v{v}" name="q{n}" value="{v}"><span>{v}</span></label>'
+                              for v in range(4))
+                    + '</div></fieldset>' for n, q in enumerate(ref["questions"]))
+                inner = (
+                    f'<form id="bidtool" class="bt" data-ui="{esc(json.dumps(T, ensure_ascii=False))}">'
+                    f'<h2>{L(ref["gates_h"])}</h2><p>{L(ref["gates_p"])}</p>{gates}'
+                    f'<h2>{L(ref["score_h"])}</h2><p>{L(ref["score_p"])}</p>{qs}'
+                    f'<div class="bt-out" role="status" aria-live="polite"><span class="eyebrow">{T["res"]}</span>'
+                    f'<div class="bt-line"><strong id="btD">{T["left"]}</strong>'
+                    f'<span class="bt-tot"><b id="btT">0</b> {T["of"]}</span></div><p id="btP"></p></div>'
+                    f'<p class="bt-act"><button type="reset" class="btn btn-outline">{T["reset"]}</button> '
+                    f'<a class="btn btn-dark" href="{aroot}{ref["sheet"]}" download>{L(ref["dl"])}</a></p></form>'
+                    f'<h2>{L(ref["how_h"])}</h2><ul>' + "".join(f"<li>{x}</li>" for x in ref["how"][lang])
+                    + f'</ul><p>{L(ref["how_p"])}</p>'
+                    + f'<script src="{aroot}assets/{ASSETS["bidtool.js"]}"></script>')
+                ld = [{"@context": "https://schema.org", "@type": "WebApplication",
+                       "name": title, "description": strip_tags(L(ref["lede"])),
+                       "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
+                       "inLanguage": lang, "url": canon, "author": {"@id": SITE + "/#person"},
+                       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+                      breadcrumb("book", lang, canon, title)]
+                head_extra = f'<p class="ref-note">{L(ref["privacy"])}</p>'
 
             else:  # the Claude skill
                 steps = "".join(

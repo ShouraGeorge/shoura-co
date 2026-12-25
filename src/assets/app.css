@@ -839,3 +839,35 @@ html[dir="rtl"] .tk-start{border-left:0;border-right:2px solid var(--brass);
   .ref-book{grid-template-columns:92px 1fr;gap:18px;padding:20px}
 }
 html[dir="rtl"] .gl-alt{direction:ltr}
+
+/* ---- bid / no-bid tool ---- */
+.bt-row{border:0;border-top:1px solid var(--line);padding:18px 0;display:flow-root}
+.bt-row legend{float:inline-start;width:calc(100% - 232px);padding:0;padding-inline-end:20px}
+.bt-row legend b{display:block;font-weight:600;color:var(--teal-deep)}
+.bt-row legend span{display:block;font-size:.95rem;color:var(--muted);line-height:1.55}
+.bt-opts{float:inline-end;width:224px;display:flex;gap:8px}
+.bt-opts label{flex:1;position:relative;cursor:pointer}
+.bt-opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.bt-opts label>span{display:block;text-align:center;padding:10px 0;border:1px solid rgba(37,42,42,.45);border-radius:4px;font-weight:500;background:#fff}
+.bt-opts input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--ivory)}
+.bt-opts input:focus-visible+span{outline:2px solid var(--brass-ink);outline-offset:2px}
+.bt-out{margin:34px 0 22px;padding:26px 28px;border-radius:6px;background:var(--teal-deep);color:var(--ivory)}
+.bt-out .eyebrow{color:var(--brass-lt)}
+.bt-line{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.bt-line strong{font-size:1.6rem;font-weight:500;line-height:1.25}
+.bt-tot{white-space:nowrap}.bt-tot b{font-size:1.9rem;font-weight:500;color:var(--brass-lt)}
+.art-body .bt-out p{color:var(--ivory);margin:10px 0 0}
+.art-body .bt-out p:empty{display:none}
+.bt-act{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.bt-row legend,.bt-opts{float:none;width:100%;padding-inline-end:0}.bt-opts{margin-top:12px}.bt-opts label>span{padding:12px 0}}
+/* Between the phone menu and a wide desktop the English bar did not fit, and
+   the contact button ran off the edge. */
+@media(min-width:861px) and (max-width:1100px){header .nav-tools .btn{display:none}}
+@media(min-width:861px) and (max-width:1460px){
+  header .nav{gap:14px;padding-inline:20px}
+  header .nav-links{gap:clamp(8px,1.05vw,20px)}
+  header .nav-links a{font-size:.76rem;letter-spacing:0;white-space:nowrap}
+  header .nav-tools{gap:8px}
+  header .nav-tools .btn{padding-inline:12px;letter-spacing:0;white-space:nowrap}
+}
+@media(min-width:861px) and (max-width:950px){header .nav{gap:8px;padding-inline:14px}header .nav-links{gap:7px}header .nav-links a{font-size:.7rem}header .nav-tools{margin-inline-start:6px}}
