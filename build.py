@@ -1293,6 +1293,7 @@ def main():
           # picture on screen for everyone who had already loaded it.
           "/assets/*.css\n  Cache-Control: public, max-age=31536000, immutable\n"
           "/assets/*.js\n  Cache-Control: public, max-age=31536000, immutable\n"
+          "/assets/toolkit/*\n  X-Robots-Tag: noindex, nofollow\n"
           "/assets/img/*\n  Cache-Control: public, max-age=86400\n"
           "/assets/*\n  Cache-Control: public, max-age=86400\n"
           "/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
